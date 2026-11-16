@@ -1,453 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Pursuit of Prosperity | Migration Feature Article</title>
-  <style>
-    /* Base Styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      background: #121212;
-      color: #e0e0e0;
-      font-family: "Times New Roman", Times, serif;
-      line-height: 1.6;
-      position: relative;
-      overflow-x: hidden;
-    }
-    .blobs {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-    }
-    .blob.blob1 {
-      width: 300px;
-      height: 300px;
-      top: 50px;
-      left: -100px;
-      background: radial-gradient(circle, rgba(50,50,80,0.6), transparent 70%);
-    }
-    .blob.blob2 {
-      width: 400px;
-      height: 400px;
-      top: 200px;
-      right: -100px;
-      background: radial-gradient(circle, rgba(80,50,50,0.6), transparent 70%);
-    }
-    .blob.blob3 {
-      width: 350px;
-      height: 350px;
-      bottom: -100px;
-      left: 30%;
-      background: radial-gradient(circle, rgba(50,80,50,0.6), transparent 70%);
-    }
-    .hero {
-      position: relative;
-      height: 100vh;
-      width: 100%;
-      background: #000;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .hero img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.7;
-    }
-    .hero .overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.6);
-    }
-    .hero .hero-text {
-      position: relative;
-      z-index: 2;
-      padding: 0 20px;
-    }
-    .hero h1 {
-      font-size: 4rem;
-      margin-bottom: 10px;
-      text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
-    }
-    .hero h2 {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      font-size: 1rem;
-    }
-    .content {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 20px;
-    }
-    .content section {
-      margin-bottom: 60px;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 1s forwards;
-    }
-    .content section img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.5);
-    }
-    .content section:nth-child(1) { animation-delay: 0.2s; }
-    .content section:nth-child(2) { animation-delay: 0.4s; }
-    .content section:nth-child(3) { animation-delay: 0.6s; }
-    .content section:nth-child(4) { animation-delay: 0.8s; }
-    .content section:nth-child(5) { animation-delay: 1s; }
-    .content section:nth-child(6) { animation-delay: 1.2s; }
-    @keyframes fadeInUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .content h2 {
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-      padding-bottom: 5px;
-    }
-    .content p,
-    .content blockquote {
-      font-size: 1rem;
-      margin-bottom: 20px;
-      text-align: justify;
-    }
-    blockquote {
-      font-style: italic;
-      border-left: 4px solid #333;
-      padding-left: 15px;
-      color: #bbb;
-    }
-    footer {
-      background: #101010;
-      text-align: center;
-      padding: 20px;
-      font-size: 0.9rem;
-      color: #777;
-    }
-    .left-text-right-image, .right-text-left-image {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .left-text-right-image .text-content,
-    .right-text-left-image .text-content,
-    .left-text-right-image .image-container,
-    .right-text-left-image .image-container {
-      flex: 1;
-      min-width: 280px;
-    }
-    .right-text-left-image {
-      flex-direction: row-reverse;
-    }
-    .top-text-down-image {
-      display: block;
-    }
-    .top-text-down-image .text-content {
-      margin-bottom: 20px;
-    }
-    /* Image caption styles */
-    .image-container {
-      position: relative;
-      margin-bottom: 15px;
-    }
-    .image-caption {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: #999;
-      text-align: center;
-      font-style: italic;
-    }
-    /* Navbar & Menu Styles - Updated to left side */
-    .navbar {
-      position: fixed;
-      left: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 1000;
-      text-align: left;
-      background: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      transition: opacity 0.3s ease;
-    }
-    .menu {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .menu li {
-      margin: 15px 0;
-    }
-    .menu li a {
-      text-decoration: none;
-      color: #999;
-      font-size: 1rem;
-      transition: color 0.3s;
-    }
-    .menu li a:hover {
-      color: #fff;
-    }
-    /* Citation Styles */
-    .citations {
-      list-style: none;
-      padding: 0;
-      margin: 20px 0;
-    }
-    .citation {
-      font-size: 0.9rem;
-      color: #bbb;
-      margin-bottom: 10px;
-      text-align: justify;
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>Duet Sonification</title>
+<link rel="stylesheet" href="dist/reset.css"/>
+<link rel="stylesheet" href="dist/reveal.css"/>
+<link rel="stylesheet" href="dist/theme/black.css"/>
+<style>
+/* ===== duet_talk_final_cmsans.html: PREVIEW of duet_talk_final.html set in Computer Modern Sans Serif (Latin Modern Sans Demi Condensed) =====
+   font    LM Sans Demi Condensed 10, the semibold of Computer Modern Sans (fonts/, from TeX Live). Its strokes are as thick as Source Sans Semibold's (0.108 against 0.115 of the font
+           size), where LM Sans Regular's are 0.075. At equal letter height it is 3% narrower than Source Sans, so no layout changes. The charts are redrawn in it (folders figures_talk_cmsans_light and figures_talk_cmsans_dark).
+   sizes   body 50 px on the 1280 x 1080 slide (letters as tall as Source Sans at 48 px); nothing meant to be read is below about 32 px
+   colour  text is only ever ink or muted; colour is carried by swatches, chips and the charts, so labels keep their contrast under room light
+   theme   light (default) or dark (reveal's black theme): press D, or open duet_talk_final_cmsans.html?theme=dark */
+@font-face { font-family: 'LM Sans Demi Cond'; src: url('fonts/lmsansdemicond10-regular.otf') format('opentype'); font-weight: 400 700; font-style: normal; }
+@font-face { font-family: 'LM Sans Demi Cond'; src: url('fonts/lmsansdemicond10-oblique.otf') format('opentype'); font-weight: 400 700; font-style: italic; }
+:root {
+  --r-main-font: 'LM Sans Demi Cond', 'Latin Modern Sans', 'CMU Sans Serif', Helvetica, Arial, sans-serif; --r-heading-font: var(--r-main-font);
+  --r-main-font-size: 50px;
+  --r-heading-font-weight: 600; --r-heading-text-transform: none; --r-heading-letter-spacing: normal;
+  --ink: #ffffff; --muted: #e2e2e2; --rule: #3c3c3c; --halo: #111111;
+  --sw-yellow: #f2d45c; --sw-red: #ff6f66; --sw-orange: #ff8a4c; --sw-amber: #f5b041; --on-yellow: #111111; --chip-red: #ffa59e; --on-chip-red: #111111;
+}
+html.light {
+  --r-background-color: #ffffff; --r-main-color: #111111; --r-heading-color: #111111; --r-link-color: #1d4ed8; --r-link-color-hover: #1d4ed8;
+  --ink: #111111; --muted: #404040; --rule: #c9c9c9; --halo: #ffffff;
+  --sw-red: #c62828; --sw-orange: #d2561a; --sw-amber: #c77800; --chip-red: #9b1c1c; --on-chip-red: #ffffff;
+}
+.reveal { font-weight: 600; }
+.reveal h1, .reveal h2 { text-transform: none; letter-spacing: normal; }
+.reveal h1 { font-size: 1.4em; line-height: 1.15; }
+.reveal h2 { font-size: 0.95em; color: var(--muted); margin-top: 0.4em; }
+.title-slide .author { color: var(--muted); font-size: 0.7em; margin-top: 1.1em; }
+.reveal .slides section:not(.stack) { padding: 0.3em 40px 0 40px; box-sizing: border-box; }   /* 40 px safe margin: projectors often crop the edges */
+.sec-header { font-size: 1em; margin: 0 0 0.2em 0; padding-top: 0.1em; }
+.sec-header.backup { color: var(--muted); }
+.sec-sub { font-size: 0.8em; margin: -0.05em 0 0.25em 0; }
+.reveal .katex { font-size: 0.96em; -webkit-text-stroke: 0.03em currentColor; }   /* 0.96 x 50 px = 48 px: the maths keeps the size it has in duet_talk_final.html. Computer Modern maths has hairline strokes: thicken them for projection */
+.reveal audio { width: 100%; color-scheme: dark; }
+html.light .reveal audio { color-scheme: light; }
+
+/* colour keys: small shapes next to ink-coloured words */
+.reveal .sw { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 0.12em; margin-right: 0.4em; vertical-align: -0.02em; }
+.reveal .sw-yellow { background: var(--sw-yellow); }
+.reveal .sw-red { background: var(--sw-red); }
+.reveal .sw-orange { background: var(--sw-orange); }
+.reveal .sw-ink { background: var(--ink); }
+.reveal .sw-line { width: 0.95em; height: 0.17em; border-radius: 0.05em; vertical-align: 0.2em; background: #111111; }   /* the expected-value line, as black as in the charts */
+html:not(.light) .reveal .sw-line { box-shadow: 0 0 0 0.07em #ffffff; }   /* a black line would vanish on the dark theme */
+.reveal .sd { font-size: 0.7em; color: var(--muted); }
+.reveal .sw-dash { width: 0.95em; height: 0.14em; border-radius: 0; vertical-align: 0.2em;
+                   background: repeating-linear-gradient(90deg, var(--sw-amber) 0 0.24em, transparent 0.24em 0.38em); }
+.reveal .chip { padding: 0 0.3em; border-radius: 0.2em; }
+.reveal .chip-yellow { background: var(--sw-yellow); color: var(--on-yellow); font-size: 1.12em; }
+.reveal .chip-red { background: var(--chip-red); color: var(--on-chip-red); }
+
+.reveal .caption { color: var(--muted); font-size: 0.68em; margin-top: 0.35em; }
+.reveal .two-col { display: grid; grid-template-columns: 58fr 42fr; align-items: center; column-gap: 0.4em; }
+.reveal .two-col img { width: 100%; margin: 0; }
+.reveal .side { text-align: left; font-size: 1em; line-height: 1.25; padding-left: 0.4em; }
+.reveal .side p { margin: 0 0 0.5em 0; }
+.reveal .side .cue { font-size: 1.5em; }
+.reveal .side .small { font-size: 0.78em; }
+.reveal .takeaway-label { color: var(--muted); font-size: 0.8em; margin-top: 1.5em; }
+.reveal .takeaway { font-size: 1.5em; line-height: 1.3; max-width: 90%; margin: 0.5em auto; }
+
+.reveal .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 1.2em; }
+.reveal .vs-col p { margin: 0.2em 0; font-size: 0.85em; }
+.reveal .vs-col .vs-title { font-size: 1.35em; margin-bottom: 0.35em; }
+.reveal .vs-col .vs-note { font-size: 0.7em; color: var(--muted); }
+.reveal .vs-arrow { width: 200px; }
+
+.reveal .methods { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 0.8em; }
+.reveal .methods > div { padding: 0.2em 0.45em; border-left: 3px solid var(--rule); }
+.reveal .methods > div:first-child { border-left: none; }
+.reveal .m-name { font-size: 0.8em; text-decoration: underline; margin: 0 0 0.5em 0; white-space: nowrap; }
+.reveal .m-map { width: 100%; margin: 0; }
+
+.reveal .two-notes { display: flex; justify-content: center; gap: 2.4em; font-size: 1em; margin: 0.3em 0 0.2em 0; }
+.reveal .two-notes p { margin: 0; }
+.reveal .formula { font-size: 1em; margin: 0.3em 0 0 0; }
+.reveal .formula-small { font-size: 0.8em; color: var(--ink); margin: 0; }
+.reveal .big { font-size: 1.15em; line-height: 1.4; margin: 0.5em auto; max-width: 90%; }
+
+.reveal .chart { position: relative; line-height: 0; }
+.reveal .chart img { width: 100%; margin: 0; }
+.reveal .playhead { position: absolute; top: 4%; height: 81%; width: 5px; margin-left: -2.5px; background: var(--ink);
+                    box-shadow: 0 0 0 2px var(--halo); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.reveal .clip-list { text-align: left; font-size: 0.75em; }
+.reveal .clip-list p { margin: 0.8em 0 0.25em 0; }
+.reveal .clip-list p:first-child { margin-top: 0; }
+
+.reveal .stats { display: grid; grid-template-columns: 1fr 1.7fr 1fr; margin: 1.5em auto 0 auto; max-width: 96%; }
+.reveal .stats.even { grid-template-columns: repeat(3, 1fr); }
+.reveal .stats.even .stat-num { font-size: 1.6em; }
+.reveal .stat-num { font-size: 2em; line-height: 1; margin: 0; white-space: nowrap; }
+.reveal .stat-label { font-size: 0.72em; color: var(--muted); margin: 0.5em 0 0 0; }
+
+.reveal .where { max-width: 90%; margin: 1.1em auto 0 auto; }
+.reveal .where-row { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; padding: 0.3em 0; border-bottom: 2px solid var(--rule); }
+.reveal .where.wide .where-row { grid-template-columns: 0.8fr 1.5fr; }
+.reveal .w-name { text-align: right; padding-right: 0.9em; color: var(--muted); font-size: 0.7em; }
+.reveal .w-where { text-align: left; padding-left: 0.9em; }
+
+.reveal .points { text-align: left; width: fit-content; max-width: 96%; margin: 1em auto 0 auto; }
+.reveal .points p { font-size: 1.15em; margin: 0 0 0.5em 0; }
+.reveal .points .small { font-size: 0.8em; margin-top: 0.9em; }
+.reveal .points .dim { color: var(--muted); }
+.reveal .next { color: var(--muted); margin-top: 1.4em; font-size: 0.85em; }
+.reveal .aside-line { font-size: 0.85em; margin: 0.4em 0 0 0; }
+/* "plays 2 notes at once": the formula is the slide, so it is sized to fill the width */
+.reveal .big-title { font-size: 1.3em; }   /* the top line of the title: 30% bigger */
+.reveal .big-sub { font-size: 1.625em; margin-bottom: 0.4em; }   /* the second line: 30% bigger */
+.reveal .formula-hero { font-size: 1.37em; margin: 0.2em 0 0 0; color: var(--ink); }   /* 30% smaller */
+
+/* ===== added for the 8-minute talk ===== */
+.reveal .lead { font-size: 1.5em; line-height: 1.25; max-width: 92%; margin: 0.8em auto 0 auto; text-wrap: balance; }   /* the one big line on a slide */
+.reveal .levers { font-size: 0.8em; color: var(--muted); margin: 0.3em 0 0 0; }
+.reveal .timeline { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 96%; margin: 1.2em auto 0 auto; }   /* next steps: each stage carries its own piece of the line, so the line grows as stages appear */
+.reveal .tl-date { margin: 0; font-size: 0.8em; color: var(--muted); }
+.reveal .tl-line { position: relative; height: 0.8em; margin: 0.35em 0 0.5em 0; }
+.reveal .tl-line::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; background: var(--muted); }
+.reveal .tl-line::after { content: ''; position: absolute; left: 50%; top: 0; width: 0.8em; height: 0.8em; margin-left: -0.4em; border-radius: 50%; background: var(--ink); }
+.reveal .tl-what { margin: 0; padding: 0 0.3em; font-size: 1.05em; line-height: 1.2; }
+.reveal .timeline.later { margin-top: 0.4em; }
+.reveal .timeline.later .tl-what { font-size: 0.8em; color: var(--muted); }
+.reveal .stat-label, .reveal .tl-what, .reveal .vs-col .vs-note { text-wrap: balance; }   /* no lone word on the last line */
+</style>
 </head>
 <body>
-  <nav class="navbar" id="navbar">
-    <ul class="menu">
-      <!-- Navigation links will be dynamically inserted here -->
-    </ul>
-  </nav>
-  
-  <div class="blobs">
-    <div class="blob blob1"></div>
-    <div class="blob blob2"></div>
-    <div class="blob blob3"></div>
-  </div>
-  
-  <section class="hero" id="hero">
-    <img src="hero-image1.png" alt="Hero Image">
-    <div class="overlay"></div>
-    <div class="hero-text">
-      <h1>A Pursuit of Prosperity</h1>
-      <h2>Migration from Yugoslavia to West Germany, across the Iron Curtain</h2>
-      <p>by Oliver W.</p>
-    </div>
-  </section>
-  
-  <main class="content">
-    <section class="left-text-right-image">
-      <div class="text-content">
-        <blockquote>"At first the worker trains departed only twice a week. Then they became as frequent as every day, and even twice a day […]. In this way, hundreds of thousands of people who did not know each other came together, bound by the same fate. […] This is our story; it's the story of our people." ("Memoirs in My Suitcase")</blockquote>
-        <p>Many might assume a 1960s West German factory floor would be staffed primarily by German workers. However, the reality was far different. Alongside German workers stood newcomers from Yugoslavia (present-day Bosnia and Herzegovina, Croatia, Macedonia, Montenegro, Serbia, and Slovenia), all drawn by the promise of prosperity ("The Breakup").</p>
-      </div>
-      <div class="image-container">
-        <img src="image1.png" alt="Workers traveling by train">
-        <div class="image-caption">A map of Yugoslavia, present-day Bosnia and Herzegovina, Croatia, Macedonia, Montenegro, Serbia, and Slovenia</div>
-      </div>
-    </section>
+<div class="reveal">
+<div class="slides">
 
-    <section class="right-text-left-image">
-      <div class="text-content">
-        <h2 id="the-iron-curtain">The Iron Curtain</h2>
-        <p>An ideological and political barrier across Europe, the Iron Curtain divided the continent into two – a communist side (Eastern Europe) and a non-communist side (Western Europe). Eastern Europe, which was under Soviet control, imposed strict migration controls, which led to Eastern Europeans from countries such as Poland and Czechoslovakia not being able to pursue economic opportunities in the West, which was under influence of the United States, leading to many Western countries adopting capitalist economic systems and experiencing rapid economic growth. However, one state stood apart – Yugoslavia. As a non-aligned socialist state, it was free from the shackles of Soviet migration control, and could send a portion of its population as guest workers to Western Europe ("From Alignment to Non-Alignment").</p>
-      </div>
-      <div class="image-container">
-        <img src="image2.png" alt="Iron Curtain map">
-        <div class="image-caption">Map showing the division of Europe by the Iron Curtain during the Cold War</div>
-      </div>
-    </section>
+<section class="title-slide" data-timing="6">
+	<h1><u>Duet Sonification</u></h1>
+	<h2>Making anomalies audible in NASA Earth Data</h2>
+	<p class="author">Oliver Wang</p>
+</section>
 
-    <section class="left-text-right-image">
-      <div class="text-content">
-        <p>In a Europe starkly divided by the Iron Curtain, these Yugoslav workers did not simply embody the solution to labor shortages – they showed how nations could transcend Cold War barriers. As Western Europe recovered from its post-second world war damage, industrial factories faced severe labor shortages. Thus, under the guest worker agreement signed between West Germany and Yugoslavia, thousands of Yugoslavs migrated to West Germany under the identity of a simple "guest-worker". However, these guest workers were of much larger significance than their title suggested. In the midst of geopolitical tensions, these labor migrants shaped economic landscapes, sparking a complex story of opportunity, hardship, and geopolitics across the Cold War divide.</p>
-      </div>
-      <div class="image-container">
-        <img src="image2-1.png" alt="Yugoslavian President Josip Broz Tito and German Chancellor Willy Brandt">
-        <div class="image-caption">Yugoslavian President Josip Broz Tito meeting with German Chancellor Willy Brandt</div>
-      </div>
-    </section>
+<section data-timing="12">
+	<p class="sec-header">Sonification</p>
+	<p class="sec-sub">turning data into sound</p>
+	<div class="vs">
+		<div class="vs-col">
+			<p class="vs-title">Visual</p>
+			<p>active mechanism</p>
+			<p>needs your eyes</p>
+			<p>at most 3 axes</p>
+		</div>
+		<svg class="vs-arrow" viewBox="0 0 240 60">
+			<line x1="8" y1="30" x2="226" y2="30" stroke="currentColor" stroke-width="4"/>
+			<polyline points="204,10 230,30 204,50" fill="none" stroke="currentColor" stroke-width="4"/>
+		</svg>
+		<div class="vs-col">
+			<p class="vs-title">Sound</p>
+			<p>passive mechanism</p>
+			<p>eyes-free</p>
+			<p>more dimensions</p>
+			<p class="vs-note">pitch, loudness, rhythm, timbre, …</p>
+		</div>
+	</div>
+</section>
 
-    <section class="right-text-left-image">
-      <div class="text-content">
-        <p>Mirjana Petrović, one of the guest workers – gastarbeiters, as they were called in German, pursued prosperity by migrating from Yugoslavia to West Germany. The promise of stable employment, higher wages, and better living conditions stood in stark contrast to the industrial underdevelopment and economic stagnation she faced in Yugoslavia. Her experience mirrored that of many others who left under the same agreement, a part of West Germany's broader strategy to meet the increasing demand for human labor (Flint).</p>
-      </div>
-      <div class="image-container">
-        <img src="image2-2.png" alt="A Yugoslavian gastarbeiter">
-        <div class="image-caption">A Yugoslav gastarbeiter at work in a West German factory</div>
-      </div>
-    </section>
+<section data-timing="20">
+	<p class="sec-header">Research Question</p>
+	<p class="lead">Can we <u>hear</u> when Earth data is abnormal?</p>
+</section>
 
-    <section class="top-text-down-image">
-      <div class="text-content">
-        <h2>A Pursuit of Prosperity</h2>
-        <p>Western Europe's demand for labor surged in the post-war period (after 1945) due to two key driving forces: post-war reconstruction and industrial booms. In West Germany, the "economic miracle" (Wirtschaftswunder) saw factories' demands for human labor skyrocket, as the industrial output soared with the state's GDP growing at around eight percent per year in the 1950s and 1960s (Ritschl and Eichengreen). This left many factories empty-handed, particularly those in manufacturing and construction sectors.</p>
-        <p>This brings us back to Yugoslavia, the Eastern European country where citizens had the most freedom in terms of migration. Through the aforementioned bilateral agreement with West Germany, Yugoslavia became a key source of guest workers, or gastarbeiters (Filip). This agreement allowed thousands of Yugoslavs to seek work in Germany, offering them the promise of better wages (estimated to be 3600 U.S. dollars per adult and 500 U.S dollars per child, according to Pranay Gupte from the New York Times), and living conditions better than those available back home, where the economy was still struggling to recover. (Martinović).</p>
-        <p>One could say that Yugoslavia leveraged its workforce as an exportable resource, effectively trading workers for cash, a strategy that had never been successful in the past. However, this time, migrant workers carried their dreams for prosperity and freedom across the border, both benefiting the Yugoslavian people and government, as well as meeting the West German demand for employment.</p>
-      </div>
-      <div class="image-container">
-        <img src="image3.png" alt="West German factory workers">
-        <div class="image-caption">Workers (Gastarbeiters and Germans) inside a tunnel</div>
-      </div>
-    </section>
+<section>
+	<section data-auto-animate data-timing="15">
+		<p data-id="header-viz" class="sec-header">Simple Data Visualization</p>
+		<div class="two-col">
+			<div class="r-stack" data-id="viz-graph">
+				<img data-fig="viz_data.svg" alt="One season of NDVI readings"/>
+			</div>
+			<div class="side">
+				<p class="fragment cue"><u>normal</u>?</p>
+			</div>
+		</div>
+		<p class="caption">Normalized Difference Vegetation Index (NDVI) in western Iowa, 2020</p>
+	</section>
+	<section data-auto-animate data-timing="35">
+		<p data-id="header-viz" class="sec-header">Simple Data Visualization</p>
+		<div class="two-col">
+			<div class="r-stack" data-id="viz-graph">
+				<img data-fig="viz_data.svg" alt="One season of NDVI readings"/>
+				<img data-fig="viz_normal.svg" alt="The same season with its expected value and normal range"/>
+				<img class="fragment" data-fragment-index="0" data-fig="viz_abnormal.svg" alt="Readings outside the normal range circled"/>
+				<img class="fragment" data-fragment-index="1" data-fig="viz_derecho.svg" alt="Dashed line at 10 August 2020"/>
+			</div>
+			<div class="side">
+				<p><span class="sw sw-line"></span>expected value</p>
+				<p><span class="sw sw-yellow"></span>normal range <span class="sd">(±2 SD)</span></p>
+				<p class="fragment cue" data-fragment-index="0"><u>abnormal</u></p>
+				<p class="fragment small" data-fragment-index="1"><span class="sw sw-dash"></span>derecho, 10 Aug 2020</p>
+			</div>
+		</div>
+		<p class="caption">NDVI in western Iowa, 2001-2015</p>
+	</section>
+	<section data-auto-animate data-timing="10">
+		<p data-id="header-viz" class="sec-header">Simple Data Visualization</p>
+		<p class="takeaway-label">Our takeaway:</p>
+		<p class="takeaway">A reference for “normal”</p>
+	</section>
+</section>
 
-    <section class="left-text-right-image">
-      <div class="text-content">
-        <h2>Across a Continent</h2>
-        <p>For Petrović and thousands of other Yugoslavs, the decision to leave home was not an easy choice. However, the economic necessity often outweighed the loss of family and familiar surroundings. The many who took the gamble of migrating as a guestworker to Germany waited months, and sometimes even years, to complete application forms, skill assessments, and health checks before finally being able to embark on the journey across Europe, but the challenges of this journey did not end there. For those who entered Germany, whether it be by train, plane, boat, or bus, the initial experience was often overwhelming, with harsh living conditions, rather extreme weather, and most importantly, a language barrier. According to an anonymous interviewee named Mr. G, workers often "lived in barracks that were set up on the site where the materials were stored", and the coldness was "[much worse.] Especially in the first winter, because we weren't used to that at all. After the first winter, we got a room in Mülheim. […] It wasn't much better than the barracks, but it was warmer" ("Zeitzeugen-Interview").</p>
-      </div>
-      <div class="image-container">
-        <img src="image4.png" alt="Migrant workers departing in a train station">
-        <div class="image-caption">Yugoslav workers saying goodbye to families at a train station before departing for West Germany</div>
-      </div>
-    </section>
+<section>
+	<section data-auto-animate data-timing="30">
+		<p data-id="header-son" class="sec-header">Sonification</p>
+		<p class="sec-sub">Three ways to turn data into sound</p>
+		<div class="methods">
+			<div>
+				<p class="m-name">Direct</p>
+				<img class="m-map" data-fig="map_direct.svg" alt="Pitch rises in a straight line with the value"/>
+			</div>
+			<div class="fragment">
+				<p class="m-name">NASA-style</p>
+				<img class="m-map" data-fig="map_nasa.svg" alt="Pitch falls in steps as the value rises"/>
+			</div>
+			<div class="fragment">
+				<p class="m-name">Inverse NASA-style</p>
+				<img class="m-map" data-fig="map_inverse.svg" alt="Pitch rises in steps with the value"/>
+			</div>
+		</div>
+	</section>
+	<section data-auto-animate data-timing="25">
+		<p data-id="header-son" class="sec-header">Sonification</p>
+		<p class="sec-sub">How one determines "normal" in each model</p>
+		<div class="where">
+			<div class="where-row"><span class="w-name">Direct</span><span class="w-where">memory</span></div>
+			<div class="where-row"><span class="w-name">NASA-style</span><span class="w-where">nowhere</span></div>
+			<div class="where-row"><span class="w-name">Inverse NASA-style</span><span class="w-where">memory</span></div>
+			<div class="where-row fragment"><span class="w-name">Duet</span><span class="w-where"><span class="chip chip-yellow">encoded into sound</span></span></div>
+		</div>
+	</section>
+</section>
 
-    <section class="right-text-left-image">
-      <div class="text-content">
-        <p>The guestworkers' initial experiences in West Germany were marked by isolation and discomfort, but their contributions proved vital in the nation's post-war economic expansion. After all, these workers were not just filling labor gaps; they were laying the foundations for a thriving economy. Over time, as workers like Petrović adapted to their new environment, they also brought with them a sense of community, language, culture, and resilience. Although their families often remained behind in Yugoslavia, Yugoslav workers would send home remittances, which boosted the Yugoslavian economy and alleviated poverty, which, for many, was worth suffering the harsh conditions while participating in the Gastarbeiter program.</p>
-      </div>
-      <div class="image-container">
-        <img src="image4-2.png" alt="A depiction of gastarbeiters, generate by DALL-E 3">
-        <div class="image-caption">Artistic depiction of gastarbeiters in their dormitory accommodations (generated by DALL-E 3)</div>
-      </div>
-    </section>
+<section>
+	<section data-auto-animate data-timing="4">
+		<h1 data-id="header-duet">Duet Sonification</h1>
+	</section>
+	<section data-auto-animate data-timing="25">
+		<p data-id="header-duet" class="sec-header big-title">Duet Sonification</p>
+		<p class="sec-sub big-sub">plays 2 notes at once</p>
+		<div class="formula-hero">\[ f_{\text{actual}} = f_{\text{normal}} \cdot 2^{\,\operatorname{detune}(z)/1200} \]</div>
+	</section>
+	<section data-auto-animate data-timing="30">
+		<p data-id="header-duet" class="sec-header">Duet Sonification</p>
+		<p class="sec-sub">Detune Function</p>
+		<div class="formula">\[ \operatorname{detune}(z) = \begin{cases} 5z & \text{if } |z| \le 2 \\[6pt] \operatorname{sign}(z)\,\bigl(10 + 30\,(|z| - 2)\bigr) & \text{if } |z| > 2 \end{cases} \]</div>
+		<div class="two-col">
+			<img data-fig="detune_curve.svg" alt="Detune in cents against z: gentle inside the normal range, steep outside"/>
+			<div class="side">
+				<div class="formula-small">\[ z = \frac{\text{value} - \text{average}}{\text{SD}} \]</div>
+				<p class="small">100 cents = 1 semitone</p>
+				<p class="fragment small">\(z = 2\) is arbitrary: it depends on the data</p>
+			</div>
+		</div>
+	</section>
+</section>
 
-    <section class="left-text-right-image">
-      <div class="text-content">
-        <h2>The Impact of the Influx</h2>
-        <p>The mass influx of Yugoslav workers into West Germany had far-reaching consequences, both socially and politically, and both positive and negative. For Germany, the Gastarbeiter program solved immediate labor shortages, contributing significantly to the Wirtschaftswunder, Germany's "economic miracle." However, the program also revealed the complex realities of immigration policies. Yugoslav workers, who were not treated as permanent residents, lived in a limbo - neither fully integrated nor expected to stay permanently. Many workers lived in substandard housing, often in isolated industrial areas far from the urban centers, and faced discriminatory attitudes from both their employers and the general population. After all, Germans were "willing to tolerate the Gastarbeiter as workers, a mobile labor force, especially since the Gastarbeiter enter the lowest levels of the work force and release Germans to rise in income and work position. German society [was] not willing to look upon these migrants as additions to German society to be integrated into the fabric of that culture" (Roggenkamp).</p>
-      </div>
-      <div class="image-container">
-        <img src="image5.png" alt="DALL-E portrays a German factory production line">
-        <div class="image-caption">German factory production line with Yugoslav workers (artistic representation)</div>
-      </div>
-    </section>
+<section data-timing="65">
+	<p class="sec-header">Example</p>
+	<p class="sec-sub">NDVI data from western Iowa</p>
+	<div class="two-col demo" style="margin-top: 0.4em">
+		<div class="chart">
+			<img data-fig="real_season.svg" alt="The same pixel in 2021 and 2020 against its normal range, with the derecho marked"/>
+			<div class="playhead"></div>
+		</div>
+		<div class="clip-list">
+			<p><span class="sw sw-ink"></span>2021</p>
+			<audio controls preload="auto" src="audio/real_normal.wav" data-color="ink"></audio>
+			<p><span class="sw sw-red"></span>2020</p>
+			<audio controls preload="auto" src="audio/real_storm.wav" data-color="red"></audio>
+		</div>
+	</div>
+</section>
 
-    <section class="right-text-left-image">
-      <div class="text-content">
-        <p>Despite these challenges, many guestworkers sought to improve their position in German society. Some took part in labor strikes, while others began to organize for better living conditions and higher wages ("Strike at Pierburg"). Their presence had profound implications for the labor market and set the stage for future migration trends pursuing economic stability and prosperity. Over time, some of these workers were able to bring their families to Germany, permanently altering the demographic makeup of the nation and contributing to its multicultural identity, and the legacy of the guest worker program continues to influence contemporary discussions about immigration and integration in Europe.</p>
-      </div>
-      <div class="image-container">
-        <img src="image5-2.png" alt="A contemporary German labor strike, inspired by the Gastarbeiter labor strikes">
-        <div class="image-caption">Labor strike organized by gastarbeiters demanding better working conditions</div>
-      </div>
-    </section>
+<section>
+	<section data-auto-animate data-timing="35">
+		<p data-id="header-res" class="sec-header">Results</p>
+		<p class="sec-sub">Simulated Damage</p>
+		<img data-fig="damage_levels.svg" alt="One season with 5%, 12% and 25% damage added from late May to October" style="width: 88%; margin: 0.2em 0 0 0"/>
+	</section>
+	<section data-auto-animate data-timing="25">
+		<p data-id="header-res" class="sec-header">Results</p>
+		<p class="sec-sub">Perfect Memory of Normal</p>
+		<img data-fig="results_perfect.svg" alt="Share of damaged seasons caught by each method at 5%, 12% and 25% damage" style="width: 92%; margin: 0.3em 0 0 0"/>
+	</section>
+	<section data-auto-animate data-timing="30">
+		<p data-id="header-res" class="sec-header">Results</p>
+		<p class="sec-sub">Imperfect Memory of Normal</p>
+		<img data-fig="results_memory.svg" alt="Share of 12%-damaged seasons caught as the listener's memory of the normal pitch gets worse" style="width: 92%; margin: 0.3em 0 0 0"/>
+	</section>
+</section>
 
-    <section class="top-text-down-image">
-      <div class="text-content">
-        <h2>The Return Migration</h2>
-        <p>For many Yugoslav workers, the journey back to their hometown was a long-awaited conclusion to their migration story. They returned with savings, new skills, and experiences that had a lasting impact on Yugoslav society. Petrović, like many others, brought back not only financial contributions but also new perspectives on work, life, and the world beyond her village.</p>
-        <p>However, this "reintegration into Yugoslavia" was not entirely successful. While some guest workers managed to capitalize on their time in Germany and establish a better life upon their return, others faced difficulties reintegrating into Yugoslav society. The transition from the highly structured environment of factory work in West Germany to the rural, carefree life of Yugoslavia was not always smooth, and the prosperity they had helped generate in Germany did not always translate into immediate economic improvements back home, as the political and economic systems in Yugoslavia were still dealing with their own challenges.</p>
-      </div>
-    </section>
+<section data-timing="50">
+	<p class="sec-header">Significance</p>
+	<div class="points">
+		<p class="small dim">could help with</p>
+		<p class="fragment">finding anomalies in big datasets</p>
+		<p class="fragment">spotting outliers faster</p>
+		<p class="fragment">making sense of multiple variables <u>at once</u></p>
+		<p class="fragment">extrapolation of the algorithm to other data</p>
+	</div>
+</section>
 
-    <section class="left-text-right-image">
-      <div class="text-content">
-        <p>Additionally, the Yugoslav Wars began in 1991, a time where many guest workers finally decided to return home, and their hometown was once again corrupt, this time by many different states, struggling for independence, and more than 100,000 people embarked (once again) on a journey to flee their homeland (United Nations).</p>
-      </div>
-      <div class="image-container">
-        <img src="image6.png" alt="The Yugoslav Wars">
-        <div class="image-caption">Aftermath of conflict during the Yugoslav Wars (1991-2001)</div>
-      </div>
-    </section>
+<section data-timing="30">
+	<p class="sec-header">Next Steps</p>
+	<div class="points">
+		<p>add dimensions such as volume, timbre, etc.</p>
+	</div>
+</section>
 
-    <section class="top-text-down-image">
-      <div class="text-content">
-        <h2> A Bittersweet Conclusion</h2>
-        <p>The Yugoslav guest workers were more than just a solution to West Germany's labor shortage - they were part of a broader historical process that transcended political borders and the ideological divides of the Cold War. While the Yugoslav experience in West Germany was marked by hardship and alienation, it also paved the way for economic and cultural exchanges that enriched both societies. The Gastarbeiter program, and the Yugoslav migration specifically, served as an early example of how migration could both shape and reflect the complexities of Cold War geopolitics. The long-term legacy of these guestworkers is visible today in the multicultural landscape of modern Europe, where migrant labor continues to be integral to economic and social development.</p>
-        <p>Through their struggles, resilience, and contributions, workers like Mirjana Petrović not only transformed Germany's industrial landscape but also became an enduring symbol of transnational solidarity in a divided world.</p>
-        <h2>Works Cited</h3>
-        <ul class="citations">
-          <li class="citation">"The Breakup of Yugoslavia | Remembering Srebrenica." Remembering Srebrenica, 24 June 2021, srebrenica.org.uk/what-happened/history/breakup-yugoslavia.</li>
-          <li class="citation">Flint, AI teaching assistant. "Migration Iron Curtain" Migration Stories: Interactive Historical Analysis, 3 Mar. 2025, Flint. Inc., app.flintk12.com/activity/migration-stori-7c7a5a/session/ae5cec86-67fd-42e7-98ba-55d721b1e43e.</li>
-          <li class="citation">"From Alignment to Non-Alignment: Yugoslavia Discovers the Third World | Wilson Center." Www.wilsoncenter.org, 5 June 2019, www.wilsoncenter.org/event/alignment-to-non-alignment-yugoslavia-discovers-the-third-world.</li>
-          <li class="citation">Gupte, Pranay. "Germany's Guest Workers." The New York Times, 19 Aug. 1984. Accessed 9 Mar. 2025.</li>
-          <li class="citation">Martinović, Marina. "West Germany's Yugoslavian Guest Workers: Come for a Year, Stay for a Lifetime | DW | 12.10.2018." DW.COM, 2018, www.dw.com/en/west-germanys-yugoslavian-guest-workers-come-for-a-year-stay-for-a-lifetime/a-45850147. Accessed 10 Nov. 2019.</li>
-          <li class="citation">"Memoirs in My Suitcase." Ox.ac.uk, 2019, www.prm.ox.ac.uk/event/memoirs-in-my-suitcase.</li>
-          <li class="citation">Ritschl, Albrecht, and Barry Eichengreen. Understanding West German Economic Growth in the 1950s. Dec. 2008, www.lse.ac.uk/Economic-History/Assets/Documents/WorkingPapers/Economic-History/2008/WP113.pdf. Accessed 9 Mar. 2025. Working paper.</li>
-          <li class="citation">Roggenkamp, Gerhard. "Germans and Gastarbeiter: A Study of Prejudice." Anthropology - Dissertations, Jan. 1982, surface.syr.edu/ant_etd/71/. Accessed 13 Mar. 2025.</li>
-          <li class="citation">Slavkovic, Filip. "To Return or Not." Dw.com, Deutsche Welle, 7 Dec. 2008, www.dw.com/en/yugoslav-guest-workers-torn-between-germany-and-home/a-3847033. Accessed 9 Mar. 2025.</li>
-          <li class="citation">"Strike at Pierburg – Solidarity among Workers | DOMiD | Documentation Center and Museum of Migration in Germany." DOMiD, 2020, domid.org/en/news/pierburg-strike-solidarity-among-workers/. Accessed 13 Mar. 2025.</li>
-          <li class="citation">United Nations International Criminal Tribunal for the former Yugoslavia. "The Conflicts | International Criminal Tribunal for the Former Yugoslavia." ICTY, United Nations, 2017, www.icty.org/en/about/what-former-yugoslavia/conflicts.</li>
-          <li class="citation">Zeitzeugen-Interview Zum Thema „Gastarbeiter" [Contemporary Witness Interview on the Theme of 'Gastarbeiter']. Geschichtswerkstatt Kalk E.V., 28 Jan. 2002, www.gw-kalk.de/zeitzeugen-interview-zum-thema-gastarbeiter-teil-1/. Accessed 12 Mar. 2025.</li>
-        </ul>
-      </div>
-    </section>
-    <section class="top-text-down-image">
-      <div class="text-content">
-        <a href="https://sway.cloud.microsoft/8EbJWDPPwWQjxZTq?ref=Link" style="font-size: 22px; text-decoration: none">Return to Index</a>
-      </div>
-    </section>
-  </main>
+<section data-timing="25">
+	<p class="sec-header">Limits</p>
+	<div class="points">
+		<p>hand-picked settings</p>
+		<p>simulated listener and damage</p>
+		<p>one region, one satellite product</p>
+	</div>
+</section>
 
-  <footer>
-    <p>&copy; 2025 A Pursuit of Prosperity | By Oliver W.</p>
-  </footer>
-  
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      // Add navigation links
-      const sections = document.querySelectorAll('.content section');
-      const navList = document.querySelector('#navbar .menu');
-      sections.forEach(section => {
-        const heading = section.querySelector('h2');
-        if (heading) {
-          let id = heading.id;
-          if (!id) {
-            id = heading.textContent.trim().toLowerCase().replace(/\s+/g, '-');
-            heading.id = id;
-          }
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = `#${id}`;
-          a.textContent = heading.textContent;
-          li.appendChild(a);
-          navList.appendChild(li);
-        }
-      });
-      
-      // Handle navbar visibility based on scroll position
-      const navbar = document.getElementById('navbar');
-      const ironCurtainSection = document.getElementById('the-iron-curtain');
-      const heroSection = document.getElementById('hero');
-      
-      function handleScroll() {
-        // Get positions
-        const ironCurtainRect = ironCurtainSection ? ironCurtainSection.getBoundingClientRect() : null;
-        const heroRect = heroSection.getBoundingClientRect();
-        
-        // Check if "The Iron Curtain" section is intersecting with hero
-        if (ironCurtainRect && heroRect.bottom > ironCurtainRect.top) {
-          navbar.style.opacity = '0';
-        } else {
-          navbar.style.opacity = '1';
-        }
-      }
-      
-      // Add scroll event listener
-      window.addEventListener('scroll', handleScroll);
-      
-      // Initial check
-      setTimeout(handleScroll, 1000); // Delay to ensure elements are properly rendered
-    });
-  </script>
+<section data-timing="5">
+	<h1 style="margin: 0.6em 0 0.2em 0">Thank you!</h1>
+	<p class="takeaway-label">Sources</p>
+	<p class="caption">Didan (2021), MODIS MOD13Q1</p>
+	<p class="caption">Friedl &amp; Sulla-Menashe (2022), MODIS MCD12Q1</p>
+	<p class="caption">NASA IMPACT, data_sonification</p>
+	<p class="caption">Levitin (1994), absolute pitch memory</p>
+</section>
+
+</div>
+</div>
+<script src="dist/reveal.js"></script>
+<script src="dist/plugin/math.js"></script>
+<script src="dist/plugin/notes.js"></script>
+<script>
+//---- theme: light (default) or dark. D switches; duet_talk_final_cmsans.html?theme=dark starts dark ----
+let theme = new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light';
+const FIG_VERSION = Date.now();   //the charts are asked for fresh on every load, so the browser never shows an old copy after they are rebuilt
+function applyTheme() {
+	document.documentElement.classList.toggle('light', theme === 'light');
+	document.querySelectorAll('img[data-fig]').forEach(img => { img.src = 'figures_talk_cmsans_' + theme + '/' + img.dataset.fig + '?v=' + FIG_VERSION; });
+}
+applyTheme();
+
+//---- slides. The LaTeX is drawn by KaTeX: from the katex/ folder if it exists (works offline), otherwise from the internet ----
+function startSlides(katex) {
+	Reveal.initialize({
+		hash: true,
+		slideNumber: 'c/t',
+		totalTime: 480,   //8 minutes: the speaker view's (S) pacing timer counts against it; each slide's share is its data-timing, in seconds
+		navigationMode: 'linear',   //arrow keys and clickers go through every slide in order, including the stacked ones
+		autoAnimateDuration: 0.65,
+		autoAnimateEasing: 'ease',
+		transition: 'slide',
+		width: 1280,
+		height: 1080,
+		margin: 0.04,
+		minScale: 0.2,
+		maxScale: 2.0,
+		katex: katex,
+		plugins: [ RevealMath.KaTeX, RevealNotes ],
+	});
+	Reveal.addKeyBinding({ keyCode: 68, key: 'D', description: 'Switch light / dark theme' }, () => { theme = theme === 'light' ? 'dark' : 'light'; applyTheme(); });
+	Reveal.on('slidechanged', () => document.querySelectorAll('audio').forEach(a => a.pause()));   //no sound carries over to the next slide
+}
+const katexProbe = document.createElement('script');
+katexProbe.src = 'katex/dist/katex.min.js';
+katexProbe.onload = () => startSlides({ local: 'katex' });
+katexProbe.onerror = () => startSlides({});
+document.head.appendChild(katexProbe);
+
+//---- chart + clips slides (.demo): a playhead follows whichever clip is playing ----
+//the chart's axes box is set in make_talk_figures.py (AX): it starts 20% in from the left and is 77% wide
+(function () {
+	const AX_LEFT = 0.20, AX_WIDTH = 0.77, FIRST_DAY = 1, LAST_DAY = 365, DAYS_PER_NOTE = 16, NOTES = 23;
+	const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+	const COLOURS = { ink: '--ink', red: '--sw-red', orange: '--sw-orange' };
+	document.querySelectorAll('.demo').forEach(demo => {
+		const head = demo.querySelector('.playhead');
+		const clips = demo.querySelectorAll('audio');
+		let frame = null;
+		function follow(audio) {
+			const note = audio.currentTime / (audio.duration / NOTES);      //which reading is playing
+			const day = Math.max(FIRST_DAY, Math.min(LAST_DAY, FIRST_DAY + DAYS_PER_NOTE * (note - 0.5)));
+			head.style.left = (100 * (AX_LEFT + AX_WIDTH * (day - FIRST_DAY) / (LAST_DAY - FIRST_DAY))) + '%';
+			if (!audio.paused) frame = requestAnimationFrame(() => follow(audio));
+		}
+		clips.forEach(audio => {
+			audio.addEventListener('play', () => {
+				cancelAnimationFrame(frame);
+				head.style.background = css(COLOURS[audio.dataset.color] || '--ink');
+				head.style.opacity = 1;
+				follow(audio);
+			});
+			audio.addEventListener('seeked', () => { cancelAnimationFrame(frame); follow(audio); });
+			audio.addEventListener('timeupdate', () => { if (audio.paused) follow(audio); });
+			audio.addEventListener('ended', () => { head.style.opacity = 0; });
+		});
+	});
+	//only one clip plays at a time
+	document.addEventListener('play', e => {
+		document.querySelectorAll('audio').forEach(a => { if (a !== e.target) a.pause(); });
+	}, true);
+})();
+</script>
 </body>
 </html>
