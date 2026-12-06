@@ -1,0 +1,1465 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>One Root, Two Cities</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans+Narrow:wght@400;700&family=PT+Mono&display=swap">
+<style>
+/* Layout: one trunk of shared Rus' history that forks at 1136 into two tracks, Kiev left and Novgorod right; a sticky reading panel shows the source for the selected event. */
+:root {
+  --bark: #ECEDE8;      /* birch-bark ground */
+  --paper: #F8F8F5;     /* panel surface */
+  --ink: #1C2320;
+  --muted: #59625E;
+  --rule: #C9CEC7;
+  --kiev: #8F6410;      /* Byzantine gold, darkened for text */
+  --nov: #1D6369;       /* Volkhov river teal */
+  --cinnabar: #A8341F;  /* icon red, used only for the 1136 fork */
+  --tint-kiev: rgba(143,100,16,.10);
+  --tint-nov: rgba(29,99,105,.10);
+  --display: "Ruslan Display", "PT Serif", Georgia, serif;
+  --serif: "PT Serif", Georgia, "Times New Roman", serif;
+  --label: "PT Sans Narrow", "Arial Narrow", system-ui, sans-serif;
+  --mono: "PT Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bark: #161B19; --paper: #1E2522; --ink: #E6E8E3; --muted: #A3ABA6; --rule: #36403C;
+  --kiev: #D9A841; --nov: #5FB3B8; --cinnabar: #E2694F;
+  --tint-kiev: rgba(217,168,65,.13); --tint-nov: rgba(95,179,184,.13); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bark: #161B19; --paper: #1E2522; --ink: #E6E8E3; --muted: #A3ABA6; --rule: #36403C;
+  --kiev: #D9A841; --nov: #5FB3B8; --cinnabar: #E2694F;
+  --tint-kiev: rgba(217,168,65,.13); --tint-nov: rgba(95,179,184,.13); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bark); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { display: grid; gap: 10px; margin-bottom: 26px; }
+.eyebrow { font-family: var(--label); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 6vw, 54px); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: .01em; }
+h1 .k { color: var(--kiev); } h1 .n { color: var(--nov); }
+.claim { font-size: clamp(17px, 2.2vw, 20px); max-width: 62ch; margin: 4px 0 0; text-wrap: pretty; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 18px; }
+.controls .lbl { font-family: var(--label); text-transform: uppercase; letter-spacing: .1em; font-size: 13px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--label); font-size: 15px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip:focus-visible, .ev:focus-visible, .tour:focus-visible, .btn-culture:focus-visible, .btn-shared:focus-visible, .btn-nov-dive:focus-visible, .btn-fall:focus-visible, .btn-nov-fall:focus-visible, .btn-kiev-early:focus-visible, .inner-btn:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 2px; }
+.tour { margin-left: auto; font-family: var(--label); font-size: 15px; border: 1px solid var(--rule); background: transparent; color: var(--ink); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } aside { order: -1; } }
+
+/* Timeline grid: Kiev | spine | Novgorod */
+.tl { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr); row-gap: 4px; }
+.colhead { font-family: var(--display); font-size: clamp(18px, 3vw, 24px); padding: 4px 0 8px; }
+.colhead.k { color: var(--kiev); text-align: right; } .colhead.n { color: var(--nov); }
+.spine { position: relative; }
+.spine::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--rule); }
+.spine.dot::after { content: ""; position: absolute; left: 50%; top: 16px; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c, var(--muted)); z-index: 2; box-shadow: 0 0 0 4px var(--bark); }
+
+/* Fun timeline icons based on decision maker */
+.spine.dot.who-prince::after { content: "♔"; font-size: 10px; color: var(--paper); display: flex; align-items: center; justify-content: center; line-height: 1; }
+.spine.dot.who-town::after { content: "⚖"; font-size: 10px; color: var(--paper); display: flex; align-items: center; justify-content: center; line-height: 1; }
+.spine.dot.who-outsider::after { content: "⚔"; font-size: 10px; color: var(--paper); display: flex; align-items: center; justify-content: center; line-height: 1; }
+
+.ev { display: grid; gap: 1px; text-align: left; width: 100%; font: inherit; color: inherit; background: transparent; border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; transition: background .15s, opacity .2s; }
+.ev:hover { background: var(--paper); }
+.ev .yr { font-family: var(--mono); font-size: 13px; color: var(--c); font-variant-numeric: tabular-nums; }
+.ev .t { font-size: 15px; line-height: 1.35; }
+.ev.left { text-align: right; justify-items: end; }
+.ev.shared { justify-items: center; text-align: center; }
+.ev.sel { background: var(--tint); box-shadow: inset 0 0 0 1px var(--c); }
+.ev.dim { opacity: .28; }
+.k { --c: var(--kiev); --tint: var(--tint-kiev); }
+.n { --c: var(--nov); --tint: var(--tint-nov); }
+.s { --c: var(--muted); --tint: rgba(128,128,128,.12); }
+
+.sharedcell { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr); }
+.sharedcell .ev { grid-column: 1 / -1; max-width: 480px; justify-self: center; background: var(--bark); position: relative; z-index: 1; }
+.sharedcell .ev:hover { background: var(--paper); }
+.sharedcell .ev.sel { background: var(--tint); }
+.sharedline { grid-column: 2; grid-row: 1; }
+
+.fork { grid-column: 1 / -1; display: grid; justify-items: center; padding: 10px 0 6px; }
+.fork svg { width: min(100%, 520px); height: 56px; overflow: visible; }
+.fork button { font-family: var(--display); color: var(--cinnabar); font-size: 22px; background: var(--bark); border: 1px solid var(--cinnabar); border-radius: 999px; padding: 2px 16px; cursor: pointer; margin-top: -6px; }
+.fork button.sel { background: var(--cinnabar); color: var(--paper); }
+
+/* Reading panel */
+aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 18px 16px; display: grid; gap: 10px; min-width: 0; }
+aside h2 { margin: 0; font-size: 21px; line-height: 1.25; text-wrap: balance; }
+aside h2 .yr { font-family: var(--mono); font-size: 16px; color: var(--c); display: block; margin-bottom: 2px; }
+aside p { margin: 0; }
+aside blockquote { margin: 0; padding: 8px 0 8px 14px; border-left: 3px solid var(--c); font-style: italic; }
+aside figure { margin: 0 0 10px; }
+aside img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 6px; display: block; border: 1px solid var(--rule); background: var(--bark); }
+.caption { font-family: var(--label); font-size: 12px; line-height: 1.35; color: var(--muted); text-align: center; margin-top: 6px; display: block; }
+.deep-dive-col .caption { margin: -6px 0 16px; }
+.deep-dive-img.tall { max-height: 420px; object-fit: contain; }
+.fall-figure { margin: 0 auto 20px; max-width: 250px; }
+.fall-figure img { width: 100%; display: block; border-radius: 6px; border: 2px solid var(--cinnabar); }
+.fall-figure .caption { color: #000; }
+.progress { height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--c); }
+.why { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; }
+
+/* Main Buttons */
+.btn-culture, .btn-shared, .btn-nov-dive, .btn-fall, .btn-nov-fall, .btn-kiev-early {
+  display: none; /* Hidden by default, toggled via JS */
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 6px;
+  font-family: var(--label);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+.btn-culture, .btn-nov-dive, .btn-nov-fall {
+  background: var(--nov);
+  color: var(--paper);
+  border: 1px solid var(--nov);
+}
+.btn-culture:hover, .btn-nov-dive:hover, .btn-nov-fall:hover { background: #144A4F; transform: translateY(-1px); }
+.btn-culture:active, .btn-nov-dive:active, .btn-nov-fall:active { transform: translateY(1px); }
+
+.btn-shared {
+  background: var(--muted);
+  color: var(--paper);
+  border: 1px solid var(--muted);
+}
+.btn-shared:hover { background: #4A534F; transform: translateY(-1px); }
+.btn-shared:active { transform: translateY(1px); }
+
+.btn-fall {
+  background: var(--cinnabar);
+  color: var(--paper);
+  border: 1px solid var(--cinnabar);
+}
+.btn-fall:hover { background: #8C2917; transform: translateY(-1px); }
+.btn-fall:active { transform: translateY(1px); }
+
+.btn-kiev-early {
+  background: var(--kiev);
+  color: var(--paper);
+  border: 1px solid var(--kiev);
+}
+.btn-kiev-early:hover { background: #6E4C0B; transform: translateY(-1px); }
+.btn-kiev-early:active { transform: translateY(1px); }
+
+/* Inner Toggle Buttons */
+.inner-btn {
+  display: inline-block;
+  background: var(--bark);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: var(--label);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 10px;
+  margin-bottom: 16px;
+}
+.inner-btn:hover { background: var(--paper); border-color: var(--ink); transform: translateY(-1px); }
+.inner-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+footer { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 18px; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+footer h3 { font-family: var(--label); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; margin: 0; color: var(--ink); }
+footer ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; max-width: 80ch; }
+footer i { color: var(--ink); }
+
+/* Intro Blocks */
+.tl-intro {
+  display: none; /* Hidden by default */
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  animation: fadeIn 0.4s ease-in-out;
+}
+.tl-intro.is-visible { display: block; }
+
+.tl-intro h2 {
+  font-family: var(--display);
+  font-size: 24px;
+  color: var(--ink);
+  margin: 0 0 8px;
+  text-align: center;
+}
+.tl-intro .subtitle {
+  font-family: var(--label);
+  color: var(--muted);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.tl-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 700px) {
+  .tl-intro-grid { grid-template-columns: 1fr; }
+}
+.tl-intro-card {
+  background: var(--bark);
+  padding: 16px;
+  border-left: 3px solid var(--kiev);
+  border-radius: 0 6px 6px 0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.tl-intro-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.tl-intro-card h4 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.tl-intro-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.tl-intro-card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-top: 12px;
+  display: block;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+.tl-intro-card .caption {
+  font-family: var(--label);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 6px;
+  display: block;
+}
+.tl-intro-quote {
+  background: var(--tint-nov);
+  border: 1px solid var(--nov);
+  padding: 16px;
+  border-radius: 8px;
+  display: none; /* Hidden until toggled */
+  animation: fadeIn 0.3s ease-in-out;
+  margin-top: 20px;
+}
+.tl-intro-quote.is-visible { display: block; }
+.tl-intro-quote h4 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 20px;
+  color: var(--nov);
+  font-weight: 400;
+}
+.tl-intro-quote p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Hidden Deep Dive Sections */
+.deep-dive {
+  display: none; /* Hidden by default */
+  margin-top: 20px;
+  margin-bottom: 24px;
+  padding: 32px;
+  background: var(--paper);
+  background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 2px, transparent 2px, transparent 4px);
+  border: 2px solid var(--nov);
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease-in-out;
+}
+.deep-dive.is-visible { display: block; }
+
+.deep-dive::before {
+  content: "📜";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 80px;
+  opacity: 0.05;
+  transform: rotate(-15deg);
+}
+
+.deep-dive h2 {
+  font-family: var(--display);
+  color: var(--nov);
+  font-size: clamp(24px, 4vw, 32px);
+  margin: 0 0 20px;
+  text-align: center;
+  border-bottom: 2px solid var(--nov);
+  padding-bottom: 8px;
+  display: inline-block;
+  left: 50%;
+  position: relative;
+  transform: translateX(-50%);
+}
+
+.deep-dive-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+@media (max-width: 768px) {
+  .deep-dive-grid { grid-template-columns: 1fr; }
+}
+
+.deep-dive-col p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  text-align: justify;
+}
+
+.deep-dive-col p:first-of-type::first-letter {
+  font-family: var(--display);
+  font-size: 48px;
+  float: left;
+  line-height: 0.8;
+  margin-right: 8px;
+  color: var(--nov);
+}
+
+.deep-dive-col strong {
+  color: var(--nov);
+}
+
+.deep-dive-img {
+  width: 100%;
+  border-radius: 6px;
+  margin: 12px 0;
+  border: 1px solid var(--rule);
+  background: var(--bark);
+}
+
+.deep-dive-highlight {
+  background: var(--tint-nov);
+  border-left: 4px solid var(--nov);
+  padding: 16px;
+  margin-top: 24px;
+  border-radius: 0 6px 6px 0;
+}
+.deep-dive-highlight p {
+  margin: 0;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--nov);
+  text-align: center;
+}
+
+/* Toggleable sub-sections */
+.sub-section {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+.sub-section.is-visible { display: block; }
+
+/* --- FALL SECTION STYLES --- */
+.fall-dive {
+  display: none;
+  margin-top: 20px;
+  margin-bottom: 24px;
+  padding: 40px;
+  background: radial-gradient(circle at top right, #FFF9F8, #F0E5E3);
+  border: 2px solid var(--cinnabar);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(168, 52, 31, 0.15);
+  animation: fadeIn 0.4s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+.fall-dive::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.fall-dive.is-visible { display: block; }
+.fall-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 768px) {
+  .fall-layout { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 30px; }
+}
+.fall-text { text-align: center; }
+.fall-text h3 {
+  font-family: var(--display);
+  font-size: 32px;
+  color: #000;
+  margin: 0 0 20px;
+  letter-spacing: 0.05em;
+}
+.fall-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+  font-weight: 700;
+  color: #000;
+}
+.fall-text .big-red-text {
+  display: inline-block;
+  color: #FFF;
+  background: var(--cinnabar);
+  font-family: var(--display);
+  font-size: 26px;
+  padding: 12px 30px;
+  border-radius: 4px;
+  margin: 15px 0 25px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+  box-shadow: 3px 5px 0px rgba(0,0,0,0.2);
+}
+.fall-unique {
+  font-family: var(--label);
+  font-style: normal;
+  color: #FFF;
+  background: var(--nov);
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 30px !important;
+  padding: 16px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 0 6px 12px rgba(29, 99, 105, 0.3);
+  display: block;
+}
+.red-circle {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at 30% 30%, #E64A3A, #B82816);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #FFF;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.2), 0 15px 30px rgba(184, 40, 22, 0.4), 0 0 0 8px #FFF, 0 0 0 10px var(--cinnabar);
+  flex-shrink: 0;
+  position: relative;
+  transform: rotate(3deg);
+}
+.fall-dive.is-visible .red-circle { animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+@keyframes popIn { 0% { transform: scale(0.8) rotate(-10deg); opacity: 0; } 100% { transform: scale(1) rotate(3deg); opacity: 1; } }
+
+/* --- NEW NOVGOROD FALL SECTION STYLES --- */
+.nov-fall-dive {
+  display: none;
+  margin-top: 20px;
+  margin-bottom: 24px;
+  padding: 40px;
+  background: radial-gradient(circle at top left, #F2F7F8, #E1ECEE);
+  border: 2px solid var(--nov);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(29, 99, 105, 0.15);
+  animation: fadeIn 0.4s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+.nov-fall-dive::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.nov-fall-dive.is-visible { display: block; }
+
+.nov-fall-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 768px) {
+  .nov-fall-layout { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 30px; }
+}
+
+.nov-fall-text {
+  text-align: center;
+}
+.nov-fall-text h3 {
+  font-family: var(--display);
+  font-size: 32px;
+  color: #000;
+  margin: 0 0 20px;
+  letter-spacing: 0.05em;
+}
+.nov-fall-text p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+  font-weight: 700;
+  color: #000;
+}
+
+.treaty-highlight {
+  display: inline-block;
+  background: var(--nov);
+  color: #FFF;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-family: var(--label);
+  letter-spacing: 0.05em;
+  font-size: 20px;
+  margin: 4px 0;
+  transform: skewX(-5deg);
+}
+
+.grey-circle {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at 30% 30%, #C2CDD1, #98A6AA);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #000;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 15px 30px rgba(152, 166, 170, 0.4), 0 0 0 8px #FFF, 0 0 0 10px var(--nov);
+  flex-shrink: 0;
+  position: relative;
+  transform: rotate(-3deg);
+}
+.nov-fall-dive.is-visible .grey-circle { animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+/* --- KIEVAN EARLY DIVERGENCE STYLES --- */
+.kiev-early-dive {
+  display: none;
+  margin-top: 20px;
+  margin-bottom: 24px;
+  padding: 40px;
+  background: radial-gradient(circle at top left, #FFFDF5, #F2EBD9);
+  border: 2px solid var(--kiev);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(143, 100, 16, 0.15);
+  animation: fadeIn 0.4s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+.kiev-early-dive.is-visible { display: block; }
+
+.kiev-early-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.kiev-early-header h3 {
+  font-family: var(--display);
+  font-size: 26px;
+  color: #000;
+  margin: 0 0 12px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+.kiev-early-header p {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+}
+
+.kiev-early-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+@media (max-width: 768px) {
+  .kiev-early-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+
+.kiev-early-col {
+  text-align: center;
+}
+
+.kiev-early-col h4 {
+  font-family: var(--label);
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kiev);
+  margin: 0 0 20px;
+  border-bottom: 2px solid var(--kiev);
+  padding-bottom: 8px;
+  display: inline-block;
+}
+
+.kiev-early-col p {
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.kiev-early-img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 8px;
+  margin: 20px auto;
+  display: block;
+  border: 3px solid var(--rule);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.kiev-early-bottom-text {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 10px;
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .ev .t { font-size: 14px; } .ev { padding: 5px 6px; }
+  .tl, .sharedcell { grid-template-columns: minmax(0,1fr) 18px minmax(0,1fr); }
+  aside { max-height: 46vh; overflow: auto; }
+  .red-circle, .grey-circle { width: 240px; height: 240px; font-size: 16px; padding: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.2), 0 0 0 6px #FFF, 0 0 0 8px var(--cinnabar); }
+  .fall-unique { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .ev { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Bridging Eras · AP World History Modern · Model project · 1100–1400</div>
+    <h1>One root, two cities: <span class="k">Kiev</span> and <span class="n">Novgorod</span></h1>
+    <p class="claim">Their roots were similar, both started from the Rurikid dynasty and growing their own administration and laws. However, with conflict, while one continued to fall, the other blossomed into it’s own right. Even though one was conquered, the other survived.</p>
+  </header>
+
+  <div class="controls">
+    <span class="lbl">Who made the decision?</span>
+    <div class="chips" role="group" aria-label="Filter events by who decided">
+      <button class="chip" data-who="all" aria-pressed="true">Everyone</button>
+      <button class="chip" data-who="prince" aria-pressed="false">A prince</button>
+      <button class="chip" data-who="town" aria-pressed="false">The town</button>
+      <button class="chip" data-who="outsider" aria-pressed="false">An outside power</button>
+    </div>
+    <button class="tour" id="tour" aria-pressed="true">Pause tour</button>
+  </div>
+
+  <div class="layout">
+    <section aria-label="Split timeline">
+      
+      <!-- SHARED INTRO BLOCK -->
+      <div class="tl-intro" id="intro-block">
+        <h2>The Shared Root & The Fragmentation</h2>
+        <p class="subtitle">Before the fork: How one dynasty fractured and gave birth to the republic</p>
+        
+        <div class="tl-intro-grid">
+          <div class="tl-intro-card">
+            <h4>Foundation and Shared Root</h4>
+            <p>Novgorod serves as an eventual offshoot of the fragmented divisions of Kievan Rus. The Christianization of the Rurikid dynasty defined how religion and authority operated from a top-down perspective. Vladimir the Great enforced a mass baptism, using religion as a divine way to legitimize his power.</p>
+            <!-- ST. SOPHIA CATHEDRAL IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Sophia_Cathedral_in_Kiev.jpg?width=500" alt="St. Sophia Cathedral in Kiev">
+            <span class="caption">St. Sophia Cathedral in Kiev, symbol of the shared Orthodox faith and princely power.</span>
+          </div>
+          
+          <div class="tl-intro-card">
+            <h4>The Legal Foundation</h4>
+            <p>The <em>Russkaya Pravda</em>, issued by Yaroslav the Wise, formed the basis of the law. Issued by the prince, it fully enforced the idea of monarchical order, and that Kievan Rus always flows down from the throne to the people.</p>
+            <!-- RUSSKAYA PRAVDA IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Russkaya_pravda_razvorot.jpg" alt="Manuscript pages of the Russkaya Pravda">
+            <span class="caption">A manuscript copy of the <em>Russkaya Pravda</em>, the law code issued from the prince's throne.</span>
+          </div>
+
+          <div class="tl-intro-card">
+            <h4>The "Rota" (Ladder) System</h4>
+            <p>The entire region belonged to the Rurikid dynasty. The oldest son would represent the Grand Prince of Kiev, gaining the largest territory, while as age decreases, the power and size would scale accordingly. Everyone moves up steps as others die.</p>
+            <!-- BAPTISM IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lebedev_baptism.jpg?width=960" alt="Painting of the mass baptism of Kievans in the Dnieper">
+            <span class="caption">Klavdy Lebedev, <em>The Baptism of Kievans</em>: the dynasty's faith imposed from the top down.</span>
+          </div>
+
+          <div class="tl-intro-card">
+            <h4>The Collapse</h4>
+            <p>This system was flawed. Constant infighting was caused by the inherently unstable ladder. Following the death of Mstislav the Great, Kievan Rus fell apart into fully independent districts (the Appanage system), leaving a massive power vacuum.</p>
+            <!-- MAP IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Principalities_of_Kievan_Rus%27_%281054-1132%29.jpg" alt="Map of Kievan Rus principalities showing fragmentation">
+            <span class="caption">The fragmentation of Kievan Rus into independent principalities.</span>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 24px;">
+          <button class="inner-btn" id="btn-sep-nov">Reveal Separation of Novgorod</button>
+        </div>
+
+        <div class="tl-intro-quote sub-section" id="sep-nov-block">
+          <h4>The Separation of Novgorod</h4>
+          <p>The resulting power vacuum allowed Novgorod to separate, as it already had different prospering trade networks and a tradition of local self-government. This uprising, quoted in "Novgorod the Great" as an uprising "instigated and directed by the mighty and influence-hungry barons," shows how local authority and the nation gained autonomy. The revolution expelled Prince Vsevolod, the ruler at the time and rejected the principles of the system.</p>
+        </div>
+      </div>
+      <!-- END INTRO BLOCK -->
+
+      <!-- HIDDEN CULTURAL SHIFTS SECTION -->
+      <section class="deep-dive" id="culture-dive" aria-label="Cultural Shifts">
+        <h2>A Highly Literate & Commercial Republic</h2>
+        <div class="deep-dive-grid">
+          <div class="deep-dive-col">
+            <p>Over 1200 birch bark letters uncovered revealed this, sending messages such as debt collections and conversations in the Old Novgorod dialect showed just how capable they were.</p>
+            
+            <!-- REAL BIRCHBARK IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beresta.jpg" alt="Birchbark Letter from Novgorod" class="deep-dive-img">
+            <span class="caption">Birch-bark letter no. 497, an everyday note between Novgorodians.</span>
+            
+          </div>
+          <div class="deep-dive-col">
+            <p>As a result, it's no surprise that pre-reformation movements against the church would rise, questioning practices of simony, which is priests selling their positions. Led by a deacon, the movement rejected the rituals and priesthood celebrated. This shows that the people of Novgorod were actively questioning things.</p>
+
+            <!-- STRIGOLNIKI IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Facial_Chronicle_-_b.09%2C_p.098_-_Execution_of_strigolniki.png?width=500" alt="Chronicle miniature of the execution of Strigolniki in Novgorod" class="deep-dive-img tall">
+            <span class="caption">The execution of Strigolniki leaders in Novgorod, 1375 (Illustrated Chronicle of Ivan the Terrible, 16th c.).</span>
+          </div>
+          <div class="deep-dive-highlight">
+            <p>The people of Novgorod were actively questioning things.</p>
+          </div>
+        </div>
+      </section>
+      <!-- END CULTURAL SHIFTS SECTION -->
+
+      <!-- HIDDEN NOVGOROD DEEP DIVE SECTION -->
+      <section class="deep-dive" id="nov-dive" aria-label="Novgorod Deep Dive">
+        <h2>The Mechanics of the Republic</h2>
+        <div class="deep-dive-grid">
+          <div class="deep-dive-col">
+            <p>It's important to first note how the Novgorod republic even works now, as rather than operating under royal rule, the <strong>veche</strong> is what governs everything. This represents the common voice of the people, and was the "primary institution of direct democracy." Assembled in the courtyard, everyone came to a consensus on choosing religious leaders or officials.</p>
+            <p>A similar system existed in Kievan rus prior, but they were mainly disregarded as the power lay entirely within the hands of the Rurikid family lineage.</p>
+            
+            <!-- REAL VECHE IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Veche_of_Novgorod.jpg?width=960" alt="Novgorod Veche Assembly Painting" class="deep-dive-img">
+            <span class="caption">Andrei Ryabushkin, <em>Veche of Novgorod</em> (late 19th c.).</span>
+            
+            <p>This different system of jurisdiction is especially what makes the difference between these two kingdoms. It defines religion as well, as the archbishop, head of church and spiritual matters is actually chosen by the Novgorod assembly.</p>
+          </div>
+          <div class="deep-dive-col">
+            <p>The independence of Novgorod flourished due to it's economic possibilities, and in particular a partnership was made with the <strong>Hanseatic league</strong>, a decentralized centre for merchants and markets. This made a small trading centre in the city that let them exchange wax for other Western cloth and salt.</p>
+
+            <!-- MARKET IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Novgorod_torg.JPG?width=960" alt="Painting of the Novgorod marketplace" class="deep-dive-img">
+            <span class="caption">Apollinary Vasnetsov, <em>Novgorod Marketplace</em>: the trade that funded the republic.</span>
+            
+            <p>The immense merchant wealth let the town's bottom up authority thrive.</p>
+            
+            <div style="text-align:center;">
+              <button class="inner-btn" id="btn-noteberg">Read about the Treaty of Nöteborg</button>
+            </div>
+
+            <div class="sub-section" id="noteberg-block">
+              <p>Additionally, the <strong>treaty of Nöteborg</strong> formally ended decades of conflict between the Kingdom of Sweden and Novgorod, only after they became separated from Kievan Rus. The wars were a struggle over their commercial interests in Karelia, both sides wanting the river routes.</p>
+              <p>However, a peace treaty was signed, establishing an official border peacefully through the influence of the veche. It even guaranteed safe passage of Hanseatic merchants, protecting the economic flow of Novgorod even more.</p>
+            </div>
+          </div>
+          <div class="deep-dive-highlight">
+            <p>The veche governed things from the economy, faith, and who got more power.</p>
+          </div>
+        </div>
+      </section>
+      <!-- END NOVGOROD DEEP DIVE SECTION -->
+
+      <!-- NEW KIEVAN EARLY DIVERGENCE SECTION -->
+      <section class="kiev-early-dive" id="kiev-early-dive" aria-label="Kievan Early Divergence">
+        <div class="kiev-early-header">
+          <h3>Due to the complete loss of the old ladder system that used to govern rule, a lot of other systems were discarded with it in Kievan Rus. However, some aspects still remained the same:</h3>
+        </div>
+        
+        <div class="kiev-early-grid">
+          <div class="kiev-early-col">
+            <h4>Different:</h4>
+            <p>Princes refused to follow Grand prince of Kiev,<br><br><span style="font-size: 20px;">BUT WERE STILL OF RURIKID DYNASTY.</span></p>
+            
+            <p>Lost it’s unified military, eventually became their weakness as they refused to work together in the wake of the Mongols</p>
+            
+            <p>Lost a lot of it’s trading power, in particular the Dnieper route connecting it to Byzantine because they argued over the right to it</p>
+          </div>
+          
+          <div class="kiev-early-col">
+            <h4>Same:</h4>
+            <p>The thing that started Kievan Rus at first, the Eastern Orthodox Church was still honored</p>
+            
+            <!-- ORTHODOX ICON IMAGE -->
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Christ_Pantocrator_16th_c.jpg?width=500" alt="16th-century icon of Christ Pantocrator" class="kiev-early-img">
+            
+            <p class="kiev-early-bottom-text">Strength of religion</p>
+          </div>
+        </div>
+      </section>
+      <!-- END KIEVAN EARLY DIVERGENCE SECTION -->
+
+      <!-- HIDDEN FALL SECTION (KIEV) -->
+      <section class="fall-dive" id="fall-dive" aria-label="Kievan Fall">
+        <div class="fall-layout">
+          <div class="fall-text">
+            <h3>Kievan Rus</h3>
+            <figure class="fall-figure">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Capture_of_the_Mongol-Tatars_Russian_city.jpg" alt="Chronicle miniature of Mongol soldiers storming a burning Rus' city">
+              <span class="caption">Mongol forces storm a Rus' city (Illustrated Chronicle of Ivan the Terrible, 16th c.).</span>
+            </figure>
+            <p>For Kievan Rus, ages of internal warfare left it and it's economy weakened, which allowed the Mongol Empire to take it with ease. Lead by Batu Kahn, Chinggis's grandson, several of the provinces were seized before finally, Kiev was taken as the Mongols</p>
+            
+            <p class="big-red-text">Burned, slaughtered, and killed.</p>
+            
+            <div style="text-align:center; margin: 20px 0;">
+              <button class="inner-btn" id="btn-kiev-fall-late" style="border-color: var(--cinnabar); color: var(--cinnabar);">View The Aftermath</button>
+            </div>
+
+            <div class="sub-section" id="kiev-fall-late-block">
+              <p>Meanwhile, Novgorod survived close encounters with the Mongols by surrendering and with their prosperity through unity, gave them what they wanted and were left alone. This is exactly what allowed them to survive longer.</p>
+              <p class="fall-unique">Lithuania seized its fate to take control.</p>
+            </div>
+          </div>
+          
+          <div class="red-circle">
+            Even their fates were tied to decisions, as one surrendered while one couldn't.
+          </div>
+        </div>
+      </section>
+      <!-- END FALL SECTION -->
+
+      <!-- HIDDEN NOVGOROD FALL SECTION -->
+      <section class="nov-fall-dive" id="nov-fall-dive" aria-label="Novgorod Fall">
+        <div class="nov-fall-layout">
+          <div class="nov-fall-text">
+            <h3>The Fall of the Republic</h3>
+            
+            <p>But in due time, Novgorod was claimed anyways. With the gradual rise of Moscow as an autocracy, their use of trade embargoes and economic pressure was dangerous, and eventually forced Novgorod to sign</p>
+            
+            <p><span class="treaty-highlight">THE TREATY OF YAZHELBITSY</span></p>
+            
+            <p>Which gave away political independence and was a massive step back.</p>
+            
+            <p>And soon enough,</p>
+            
+            <div style="text-align:center; margin: 10px 0 20px;">
+              <button class="inner-btn" id="btn-nov-fall-late" style="border-color: var(--nov); color: var(--nov);">View The Final Blows</button>
+            </div>
+
+            <div class="sub-section" id="nov-fall-late-block">
+              <p><span class="treaty-highlight">THE TREATY OF KOROSTYN</span></p>
+              <p>Was signed that marked it as property of Moscow, paving the way for the conquest by Ivan III later on, abolishing systems like the veche, cutting off Hanseatic league ties, and deporting many to pretty much start from anew.</p>
+              <p>Their efforts to find alliance with Lithuania for protection were also used by Ivan III, the ruler of Moscow to frame Novgorod as catholic and heretical. This lead to the Battle of Shelon river, where ranks of more than 5000 cavalry from Moscow took the Novgorod army by surprise. And due to Novgorod mostly having common merchants and artisans for infantry, they suffered a big defeat.</p>
+            </div>
+          </div>
+          
+          <div class="grey-circle">
+            Even though Novgorod fell as well, it remained mostly centralized throughout it's life, unlike Kievan Rus.
+          </div>
+        </div>
+      </section>
+      <!-- END NOVGOROD FALL SECTION -->
+
+      <div class="tl" id="tl"></div>
+    </section>
+    
+    <aside aria-label="Reading panel">
+      <div id="panel" aria-live="polite"></div>
+      <button class="btn-shared" id="btn-shared">View Shared Foundation</button>
+      <button class="btn-culture" id="btn-culture">View Cultural Shifts</button>
+      <button class="btn-nov-dive" id="btn-nov-dive">View of Novgorod</button>
+      <button class="btn-kiev-early" id="btn-kiev-early">View Early Changes</button>
+      <button class="btn-fall" id="btn-fall">View Kievan Fall</button>
+      <button class="btn-nov-fall" id="btn-nov-fall">View Novgorod's Fall</button>
+    </aside>
+  </div>
+
+  <footer>
+    <h3>Works Cited</h3>
+    <ol>
+      <li>Halperin, Charles J. “A Comparative Approach to Kievan Rus’.” <i>Russian History</i>, vol. 42, no. 2, 2015, pp. 149–57. <i>JSTOR</i>, http://www.jstor.org/stable/24657869. Accessed 19 Oct. 2026.</li>
+      <li>Wachtel, Andrew B. “Russia | History, Flag, Population, Map, President, & Facts.” <i>Encyclopedia Britannica</i>, 26 July 1999, https://www.britannica.com/place/Russia/Novgorod.</li>
+      <li>Halperin, Charles J. “Novgorod and the ‘Novgorodian Land.’” <i>Cahiers Du Monde Russe</i>, vol. 40, no. 3, 1999, pp. 345–63. <i>JSTOR</i>, http://www.jstor.org/stable/20171136. Accessed 19 Oct. 2026.</li>
+      <li>Michell, Robert. <i>The Chronicle of Novgorod 1016-1471 Translated from the Russian</i>. https://faculty.washington.edu/dwaugh/rus/texts/MF1914.pdf.</li>
+      <li><i>The Russian Primary Chronicle: Laurentian Text</i>. https://www.mgh-bibliothek.de/dokumente/a/a011458.pdf.</li>
+      <li>Ianin, V. L., and Lawrence N. Langer. “V. L. Ianin and the History of Novgorod.” <i>Slavic Review</i>, vol. 33, no. 1, 1974, pp. 114–23. <i>JSTOR</i>, https://doi.org/10.2307/2495330. Accessed 5 Nov. 2026.</li>
+      <li>Wyse, Liz. “The Rise and Fall of Kievan Rus.” <i>The Map Archive</i>, 28 Feb. 2022, https://themaparchive.com/the-rise-and-fall-of-kievan-rus/.</li>
+      <li>Internet Encyclopedia of Ukraine (IEU). “Novgorod the Great.” <i>Internet Encyclopedia of Ukraine</i>, https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CN%5CO%5CNovgorodtheGreat.htm.</li>
+      <li>National University of Odessa Juridical Academy. “The Novgorod Judicial Charter [5].” <i>StudFiles</i>, 12 Aug. 2019, https://studfile.net/preview/8822118/.</li>
+    </ol>
+  </footer>
+</div>
+
+<script>
+const EVENTS = [
+  // SHARED TRUNK
+  { y: "988", sort: 988, trk: "s", who: "prince", t: "The Adoption of Orthodox Christianity (CDI)",
+    d: "Kiev adopts Byzantine Christianity. It creates a top-down religious hierarchy where the Prince controls the Church, establishing the 'divine right' model for the entire region.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Lebedev_baptism.jpg?width=500",
+    cap: "Klavdy Lebedev, The Baptism of Kievans." },
+  { y: "1016–54", sort: 1016, trk: "s", who: "prince", t: "Codification of the Russkaya Pravda (SIO/GOV)",
+    d: "A shared legal code. In Kiev, law flows downward from the monarch to the people. (Contrast: Novgorod will later create its own Veche-based law).",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Russkaya_pravda_razvorot.jpg",
+    cap: "A manuscript copy of the Russkaya Pravda." },
+  { y: "1068", sort: 1068, trk: "s", who: "town", t: "Early Kievan Veche (GOV)",
+    d: "Kiev’s veche never held much power, even though they managed to expel a single prince. It never became a permanent government until Novgorod came to the idea." },
+  { y: "1097", sort: 1097, trk: "s", who: "prince", t: "The Congress of Lyubech (GOV)",
+    d: "Princes agree to 'keep their own patrimony,' formally fracturing the state into independent, competing family branches." },
+  { y: "1132", sort: 1132, trk: "s", who: "prince", t: "The Kievan Collapse (GOV)",
+    d: "The death of Mstislav the Great triggers a permanent civil war. The resulting power vacuum allows Novgorod to break away four years later.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Principalities_of_Kievan_Rus%27_%281054-1132%29.jpg",
+    cap: "The principalities of Kievan Rus', 1054–1132." },
+
+  // THE FORK
+  { y: "1136", sort: 1136, trk: "fork", who: "town", t: "Novgorod Expels Its Prince (GOV)",
+    d: "The Veche formally tries and expels Prince Vsevolod, transferring sovereignty from the prince to the masses. The republic is born.", q: "He has no care for the serfs; … Why didst thou wish to take thy seat in Pereyaslavl?",
+    // REAL PORTRAIT IMAGE
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Vsevolod_of_Pskov.jpg?width=500",
+    cap: "Prince Vsevolod Mstislavich, later venerated as Vsevolod of Pskov." },
+
+  // KIEV TRACK
+  { y: "1169", sort: 1169, trk: "k", who: "prince", t: "The Sack of Kiev (GOV)",
+    d: "Rival princes sack the capital, shattering its political supremacy. Kiev's monarchical system devours itself through civil war.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Siege_of_Kiev1169.jpg",
+    cap: "The taking of Kiev in 1169 (Radziwiłł Chronicle, 15th c.).",
+    showKievEarly: true },
+  { y: "1200s", sort: 1200, trk: "k", who: "prince", t: "Decline of the Dnieper Route (ECN)",
+    d: "Trade shifts away from the Dnieper Route due to Italian maritime powers and nomadic blockades, starving the Kievan economy. The princes fight over a shrinking pie.",
+    showKievEarly: true },
+  { y: "1223–1240", sort: 1223, trk: "k", who: "outsider", t: "The Mongol Catastrophe (ENV/GOV)",
+    d: "The mongols easily crush the remaining princes, and Kiev is destroyed in 1240. The state collapses without authority, eventually becomes part of the Golden Horde and Lithuania.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Capture_of_the_Mongol-Tatars_Russian_city.jpg",
+    cap: "Mongol forces storm a Rus' city (16th-c. chronicle miniature).",
+    showFall: true },
+  { y: "1300s", sort: 1300, trk: "k", who: "outsider", t: "Kiev Fades Away (CCOT)",
+    d: "Kievan Rus political model is dead, but their autocratic legacy is filled in by Moscow in Novgorod, spiritual leadership in the Metropolitan also went to Moscow.",
+    showFall: true },
+
+  // NOVGOROD TRACK
+  { y: "1156–1170", sort: 1156, trk: "n", who: "town", t: "Institutionalizing the Republic (GOV/CDI)",
+    d: "Novgorod’s Veche elects it’s own archbishop, this one being Arkady, masses actually hold ultimate strength in war and faith.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Sophia_Cathedral_in_Novgorod.jpg?width=500",
+    cap: "St. Sophia Cathedral, Novgorod, seat of the elected archbishop. Photo: User№101, CC BY-SA 3.0." },
+  { y: "1191–1192", sort: 1191, trk: "n", who: "town", t: "The Hanseatic Trade Treaty (ECN)",
+    d: "Novgorod concludes a formal trade treaty with the Hanseatic trade company, with German and Gotland merchants.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Peterhof_%28Novgorod%29.jpg?width=500",
+    cap: "The Peterhof, the German merchants' compound in Novgorod." },
+  { y: "1238–1259", sort: 1238, trk: "n", who: "town", t: "Pragmatic Survival (ENV/GOV)",
+    d: "The Mongols got their tribute from the Veche, preserving the republic and it’s structure as the Mongols just finished off Kievan Rus.", q: "the Boyars thought it would be easy for themselves, but fall hard on the lesser men.",
+    showCulture: true },
+  { y: "1323", sort: 1323, trk: "n", who: "town", t: "Treaty of Nöteborg (GOV)",
+    d: "Novgorod signs the formal border treaty despite their conflict with Sweden, even more Hanseatic trade now flows in through foreign policy.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Dogovor-1323.jpg",
+    cap: "Original text of the Treaty of Nöteborg, 1323." },
+  { y: "1350s", sort: 1350, trk: "n", who: "town", t: "The Strigolniki Heresy (CDI)",
+    d: "Religious movement of people who reject the official Church there, represents individual thinking before the protestants even due to literacy.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Facial_Chronicle_-_b.09%2C_p.098_-_Execution_of_strigolniki.png?width=500",
+    cap: "Execution of Strigolniki in Novgorod, 1375 (16th-c. chronicle miniature).",
+    showCulture: true },
+  { y: "1471", sort: 1471, trk: "n", who: "outsider", t: "The Battle of Shelon (GOV)",
+    d: "The army of Moscow, lead by Ivan III demolish the Novgorod army, marking the end of their independence.",
+    showNovFall: true },
+  { y: "1478", sort: 1478, trk: "n", who: "outsider", t: "The Annexation of Novgorod (CCOT)",
+    d: "After seven years, Ivan III annexes Novgorod, destroying the upper elite and removing the veche bell to symbolize their rule; republic is gone now.",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/LebedevK_UnichNovgrodVecha.jpg?width=500",
+    cap: "Klavdy Lebedev, Marfa Posadnitsa: the veche bell is taken from Novgorod.",
+    showNovFall: true }
+];
+const WHY = {
+  s: "Before 1136 both cities sit on one track. That is the shared root.",
+  fork: "Everything after this point splits. Watch who makes the decisions on each side.",
+  k: "On Kiev's side, every decision after 1136 is made by a prince or an outside power.",
+  n: "On Novgorod's side, most decisions after 1136 are made by the town itself."
+};
+
+const tl = document.getElementById("tl");
+const panel = document.getElementById("panel");
+const btnShared = document.getElementById("btn-shared");
+const btnCulture = document.getElementById("btn-culture");
+const btnNovDive = document.getElementById("btn-nov-dive");
+const btnKievEarly = document.getElementById("btn-kiev-early");
+const btnFall = document.getElementById("btn-fall");
+const btnNovFall = document.getElementById("btn-nov-fall");
+
+const introBlock = document.getElementById("intro-block");
+const cultureDive = document.getElementById("culture-dive");
+const novDive = document.getElementById("nov-dive");
+const kievEarlyDive = document.getElementById("kiev-early-dive");
+const fallDive = document.getElementById("fall-dive");
+const novFallDive = document.getElementById("nov-fall-dive");
+
+// Inner toggles
+const btnSepNov = document.getElementById("btn-sep-nov");
+const sepNovBlock = document.getElementById("sep-nov-block");
+const btnNoteberg = document.getElementById("btn-noteberg");
+const notebergBlock = document.getElementById("noteberg-block");
+const btnKievFallLate = document.getElementById("btn-kiev-fall-late");
+const kievFallLateBlock = document.getElementById("kiev-fall-late-block");
+const btnNovFallLate = document.getElementById("btn-nov-fall-late");
+const novFallLateBlock = document.getElementById("nov-fall-late-block");
+
+const btns = [];
+let filter = "all";
+
+// Slow scroll utility
+let scrollFrameId = null;
+function slowScroll(targetY, duration) {
+  if (scrollFrameId) cancelAnimationFrame(scrollFrameId);
+  const startY = window.scrollY;
+  const difference = targetY - startY;
+  if (Math.abs(difference) < 10) return; // Don't scroll if we're already there
+  
+  const startTime = performance.now();
+
+  function step() {
+    if (!playing) return; // Stop scrolling if tour is paused
+    const progress = Math.min((performance.now() - startTime) / duration, 1);
+    // easeInOutQuad for smoother start/stop
+    const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+    window.scrollTo(0, startY + difference * ease);
+    if (progress < 1) {
+      scrollFrameId = requestAnimationFrame(step);
+    }
+  }
+  scrollFrameId = requestAnimationFrame(step);
+}
+
+function evButton(e, i, side) {
+  const b = document.createElement("button");
+  const cls = e.trk === "k" ? "k" : e.trk === "n" ? "n" : "s";
+  b.className = "ev " + cls + (side ? " " + side : "");
+  b.type = "button";
+  b.innerHTML = `<span class="yr">${e.y}</span><span class="t"></span>`;
+  b.querySelector(".t").textContent = e.t;
+  b.addEventListener("click", () => { select(i); userTouched(); });
+  b.dataset.who = e.who;
+  btns[i] = b;
+  return b;
+}
+
+function build() {
+  EVENTS.sort((a, b) => a.sort - b.sort);
+
+  const hk = document.createElement("div"); hk.className = "colhead k"; hk.innerHTML = `Kiev`;
+  const hs = document.createElement("div"); hs.className = "spine";
+  const hn = document.createElement("div"); hn.className = "colhead n"; hn.innerHTML = `Novgorod`;
+  tl.append(hk, hs, hn);
+
+  EVENTS.forEach((e, i) => {
+    if (e.trk === "s") {
+      const row = document.createElement("div");
+      row.className = "sharedcell";
+      const line = document.createElement("div"); line.className = "spine sharedline";
+      row.append(line, evButton(e, i, "shared"));
+      tl.append(row);
+    } else if (e.trk === "fork") {
+      const fork = document.createElement("div");
+      fork.className = "fork";
+      fork.innerHTML = `<svg viewBox="0 0 520 56" aria-hidden="true"><path d="M260 0 V18 Q260 30 220 34 L90 44 Q70 46 70 56" fill="none" stroke="var(--kiev)" stroke-width="2"/><path d="M260 0 V18 Q260 30 300 34 L430 44 Q450 46 450 56" fill="none" stroke="var(--nov)" stroke-width="2"/><circle cx="260" cy="18" r="5" fill="var(--cinnabar)"/></svg>`;
+      const fb = document.createElement("button");
+      fb.type = "button"; fb.textContent = "1136"; fb.title = e.t;
+      fb.setAttribute("aria-label", "1136: " + e.t);
+      fb.addEventListener("click", () => { select(i); userTouched(); });
+      fb.dataset.who = e.who;
+      btns[i] = fb;
+      fork.append(fb);
+      tl.append(fork);
+    } else {
+      const left = document.createElement("div");
+      const sp = document.createElement("div"); sp.className = "spine dot who-" + e.who + " " + e.trk;
+      const right = document.createElement("div");
+      if (e.trk === "k") left.append(evButton(e, i, "left")); else right.append(evButton(e, i));
+      tl.append(left, sp, right);
+    }
+  });
+}
+
+function closeAllDives() {
+  introBlock.classList.remove("is-visible");
+  cultureDive.classList.remove("is-visible");
+  novDive.classList.remove("is-visible");
+  kievEarlyDive.classList.remove("is-visible");
+  fallDive.classList.remove("is-visible");
+  novFallDive.classList.remove("is-visible");
+  
+  btnShared.textContent = "View Shared Foundation";
+  btnCulture.textContent = "View Cultural Shifts";
+  btnNovDive.textContent = "View of Novgorod";
+  btnKievEarly.textContent = "View Early Changes";
+  btnFall.textContent = "View Kievan Fall";
+  btnNovFall.textContent = "View Novgorod's Fall";
+
+  // Reset inner toggles
+  sepNovBlock.classList.remove("is-visible");
+  btnSepNov.classList.remove("active");
+  btnSepNov.textContent = "Reveal Separation of Novgorod";
+
+  notebergBlock.classList.remove("is-visible");
+  btnNoteberg.classList.remove("active");
+  btnNoteberg.textContent = "Read about the Treaty of Nöteborg";
+
+  kievFallLateBlock.classList.remove("is-visible");
+  btnKievFallLate.classList.remove("active");
+  btnKievFallLate.textContent = "View The Aftermath";
+
+  novFallLateBlock.classList.remove("is-visible");
+  btnNovFallLate.classList.remove("active");
+  btnNovFallLate.textContent = "View The Final Blows";
+
+  // Stop any ongoing scroll
+  if (scrollFrameId) cancelAnimationFrame(scrollFrameId);
+}
+
+let current = 0;
+function select(i) {
+  current = i;
+  const e = EVENTS[i];
+  btns.forEach((b, j) => b.classList.toggle("sel", j === i));
+  const cls = e.trk === "k" ? "k" : e.trk === "n" ? "n" : "s";
+  panel.className = cls;
+  if (e.trk === "fork") panel.style.setProperty("--c", "var(--cinnabar)"); else panel.style.removeProperty("--c");
+  panel.innerHTML = `
+    <h2><span class="yr"></span><span class="tt"></span></h2>
+    ${e.img ? `<figure><img src="${e.img}" alt="${e.t}">${e.cap ? `<span class="caption"></span>` : ""}</figure>` : ""}
+    <p class="d"></p>
+    ${e.q ? `<blockquote></blockquote>` : ""}
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="why"></div>`;
+  panel.querySelector(".yr").textContent = e.y;
+  panel.querySelector(".tt").textContent = e.t;
+  panel.querySelector(".d").textContent = e.d;
+  if (e.img && e.cap) panel.querySelector(".caption").textContent = e.cap;
+  if (e.q) panel.querySelector("blockquote").textContent = "“" + e.q + "”";
+  panel.querySelector(".why").textContent = WHY[e.trk];
+
+  // Button Visibility Logic
+  btnShared.style.display = "none";
+  btnCulture.style.display = "none";
+  btnNovDive.style.display = "none";
+  btnKievEarly.style.display = "none";
+  btnFall.style.display = "none";
+  btnNovFall.style.display = "none";
+  closeAllDives();
+
+  if (e.trk === "s") {
+    btnShared.style.display = "block";
+  } else if (e.trk === "n") {
+    if (e.showCulture) {
+      btnCulture.style.display = "block";
+    } else if (e.showNovFall) {
+      btnNovFall.style.display = "block";
+    } else {
+      btnNovDive.style.display = "block";
+    }
+  } else if (e.trk === "k") {
+    if (e.showKievEarly) {
+      btnKievEarly.style.display = "block";
+    } else if (e.showFall) {
+      btnFall.style.display = "block";
+    }
+  }
+}
+
+function applyFilter() {
+  btns.forEach(b => b.classList.toggle("dim", filter !== "all" && b.dataset.who !== filter));
+}
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  filter = c.dataset.who;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+  applyFilter(); userTouched();
+}));
+
+// Main Button Toggles
+btnShared.addEventListener("click", () => {
+  userTouched();
+  const isVisible = introBlock.classList.contains("is-visible");
+  closeAllDives();
+  if (!isVisible) {
+    introBlock.classList.add("is-visible");
+    btnShared.textContent = "Close Shared Foundation";
+    introBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+btnCulture.addEventListener("click", () => {
+  userTouched();
+  const isVisible = cultureDive.classList.contains("is-visible");
+  closeAllDives();
+  if (!isVisible) {
+    cultureDive.classList.add("is-visible");
+    btnCulture.textContent = "Close Cultural Shifts";
+    cultureDive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+btnNovDive.addEventListener("click", () => {
+  userTouched();
+  const isVisible = novDive.classList.contains("is-visible");
+  closeAllDives();
+  if (!isVisible) {
+    novDive.classList.add("is-visible");
+    btnNovDive.textContent = "Close View of Novgorod";
+    novDive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+btnKievEarly.addEventListener("click", () => {
+  userTouched();
+  const isVisible = kievEarlyDive.classList.contains("is-visible");
+  closeAllDives();
+  if (!isVisible) {
+    kievEarlyDive.classList.add("is-visible");
+    btnKievEarly.textContent = "Close Early Changes";
+    kievEarlyDive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+btnFall.addEventListener("click", () => {
+  userTouched();
+  const isVisible = fallDive.classList.contains("is-visible");
+  closeAllDives();
+  if (!isVisible) {
+    fallDive.classList.add("is-visible");
+    btnFall.textContent = "Close Kievan Fall";
+    fallDive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+btnNovFall.addEventListener("click", () => {
+  userTouched();
+  const isVisible = novFallDive.classList.contains("is-visible");
+  closeAllDives();
+  if (!isVisible) {
+    novFallDive.classList.add("is-visible");
+    btnNovFall.textContent = "Close Novgorod's Fall";
+    novFallDive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+// Inner Toggles
+btnSepNov.addEventListener("click", () => {
+  userTouched();
+  const isVis = sepNovBlock.classList.toggle("is-visible");
+  btnSepNov.classList.toggle("active", isVis);
+  btnSepNov.textContent = isVis ? "Hide Separation of Novgorod" : "Reveal Separation of Novgorod";
+});
+
+btnNoteberg.addEventListener("click", () => {
+  userTouched();
+  const isVis = notebergBlock.classList.toggle("is-visible");
+  btnNoteberg.classList.toggle("active", isVis);
+  btnNoteberg.textContent = isVis ? "Hide Treaty of Nöteborg" : "Read about the Treaty of Nöteborg";
+});
+
+btnKievFallLate.addEventListener("click", () => {
+  userTouched();
+  const isVis = kievFallLateBlock.classList.toggle("is-visible");
+  btnKievFallLate.classList.toggle("active", isVis);
+  btnKievFallLate.textContent = isVis ? "Hide The Aftermath" : "View The Aftermath";
+});
+
+btnNovFallLate.addEventListener("click", () => {
+  userTouched();
+  const isVis = novFallLateBlock.classList.toggle("is-visible");
+  btnNovFallLate.classList.toggle("active", isVis);
+  btnNovFallLate.textContent = isVis ? "Hide The Final Blows" : "View The Final Blows";
+});
+
+// Kiosk tour dynamic timer
+const IDLE = 40000;
+let playing = true, timer = null, idleTimer = null, filterCycle = 0;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tourBtn = document.getElementById("tour");
+
+function getDiveInfo(e) {
+  if (e.y === "1132") return { dive: introBlock, btn: btnSepNov };
+  if (e.y === "1200s") return { dive: kievEarlyDive, btn: null };
+  if (e.y === "1300s") return { dive: fallDive, btn: btnKievFallLate };
+  if (e.y === "1323") return { dive: novDive, btn: btnNoteberg };
+  if (e.y === "1350s") return { dive: cultureDive, btn: null };
+  if (e.y === "1478") return { dive: novFallDive, btn: btnNovFallLate };
+  return null;
+}
+
+function tick() {
+  let next = current + 1;
+  if (next >= EVENTS.length) {
+    next = 0;
+    const order = ["all", "town", "prince", "outsider"];
+    filterCycle = (filterCycle + 1) % order.length;
+    filter = order[filterCycle];
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.who === filter)));
+    applyFilter();
+  }
+  select(next);
+  scheduleNext();
+}
+
+function scheduleNext() {
+  clearTimeout(timer);
+  if (!playing) return;
+
+  const e = EVENTS[current];
+  const diveInfo = getDiveInfo(e);
+
+  if (diveInfo) {
+    diveInfo.dive.classList.add('is-visible');
+    
+    // Update the associated button text to "Close..."
+    if (diveInfo.dive === introBlock) btnShared.textContent = "Close Shared Foundation";
+    else if (diveInfo.dive === kievEarlyDive) btnKievEarly.textContent = "Close Early Changes";
+    else if (diveInfo.dive === fallDive) btnFall.textContent = "Close Kievan Fall";
+    else if (diveInfo.dive === novDive) btnNovDive.textContent = "Close View of Novgorod";
+    else if (diveInfo.dive === cultureDive) btnCulture.textContent = "Close Cultural Shifts";
+    else if (diveInfo.dive === novFallDive) btnNovFall.textContent = "Close Novgorod's Fall";
+
+    // Scroll to the dive using the slow scroll
+    const startY = diveInfo.dive.offsetTop - 20;
+    window.scrollTo(0, startY); // Jump instantly to the top of the box
+
+    const endY = diveInfo.dive.offsetTop + diveInfo.dive.scrollHeight - window.innerHeight + 20;
+    
+    setTimeout(() => {
+      if (playing) slowScroll(endY, 25000); // 25 seconds to slowly scroll through
+    }, 100);
+
+    const phase1Duration = 30000;
+    restartBar(phase1Duration);
+
+    timer = setTimeout(() => {
+      if (!playing) return;
+      if (diveInfo.btn) {
+        // Manually trigger the inner button logic to avoid firing userTouched()
+        let innerBlock = null;
+        if (diveInfo.btn === btnSepNov) {
+          sepNovBlock.classList.add("is-visible");
+          btnSepNov.classList.add("active");
+          btnSepNov.textContent = "Hide Separation of Novgorod";
+          innerBlock = sepNovBlock;
+        } else if (diveInfo.btn === btnNoteberg) {
+          notebergBlock.classList.add("is-visible");
+          btnNoteberg.classList.add("active");
+          btnNoteberg.textContent = "Hide Treaty of Nöteborg";
+          innerBlock = notebergBlock;
+        } else if (diveInfo.btn === btnKievFallLate) {
+          kievFallLateBlock.classList.add("is-visible");
+          btnKievFallLate.classList.add("active");
+          btnKievFallLate.textContent = "Hide The Aftermath";
+          innerBlock = kievFallLateBlock;
+        } else if (diveInfo.btn === btnNovFallLate) {
+          novFallLateBlock.classList.add("is-visible");
+          btnNovFallLate.classList.add("active");
+          btnNovFallLate.textContent = "Hide The Final Blows";
+          innerBlock = novFallLateBlock;
+        }
+
+        if (innerBlock) {
+          setTimeout(() => {
+            if (!playing) return;
+            // Scroll to the newly opened bottom of the container
+            const newEndY = diveInfo.dive.offsetTop + diveInfo.dive.scrollHeight - window.innerHeight + 20;
+            slowScroll(newEndY, 5000); // 5 seconds to scroll down to reveal the inner text
+          }, 100);
+        }
+
+        const phase2Duration = 7000; // 7 seconds for the inner section
+        restartBar(phase2Duration);
+
+        timer = setTimeout(() => {
+          if (!playing) return;
+          tick();
+        }, phase2Duration);
+      } else {
+        tick();
+      }
+    }, phase1Duration);
+  } else {
+    const duration = 7000;
+    restartBar(duration);
+    timer = setTimeout(() => {
+      if (!playing) return;
+      tick();
+    }, duration);
+  }
+}
+
+function restartBar(duration = 7000) {
+  const bar = document.getElementById("bar"); 
+  if (!bar) return;
+  bar.style.transition = "none"; 
+  bar.style.width = playing ? "0%" : "100%";
+  if (playing && !reduce) {
+    void bar.offsetWidth; 
+    bar.style.transition = `width ${duration}ms linear`; 
+    bar.style.width = "100%"; 
+  }
+}
+
+function play() { 
+  playing = true; 
+  tourBtn.textContent = "Pause tour"; 
+  tourBtn.setAttribute("aria-pressed", "true"); 
+  clearTimeout(timer); 
+  scheduleNext(); 
+}
+
+function pause() { 
+  playing = false; 
+  tourBtn.textContent = "Play tour"; 
+  tourBtn.setAttribute("aria-pressed", "false"); 
+  clearTimeout(timer); 
+  restartBar();
+  if (scrollFrameId) cancelAnimationFrame(scrollFrameId);
+}
+
+function userTouched() { 
+  pause(); 
+  clearTimeout(idleTimer); 
+  idleTimer = setTimeout(play, IDLE); 
+}
+
+tourBtn.addEventListener("click", () => { 
+  clearTimeout(idleTimer); 
+  playing ? pause() : play(); 
+});
+
+build();
+select(0);
+play();
+</script>
+
+</body></html>
